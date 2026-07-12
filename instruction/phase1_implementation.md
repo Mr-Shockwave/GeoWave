@@ -20,7 +20,7 @@ Priority order (when tradeoffs collide):
 2. Live H Company Earth Studio operation (KMZ import required; keyframes when possible)
 3. Terrain-constrained camera plan (illegal skims never reach H Company)
 4. Live research / route / elevation / camera on stage
-5. ValidationPort: local allowlist always; NemoClaw adapter when possible
+5. ValidationPort: **NemoClaw adapter mandatory**; local allowlist fallback; advanced NemoClaw strongly recommended
 6. Interactive modify + blend if time
 
 Phase 1 is NOT open-world full autonomy. Lab pushes CU keyframe reliability; Demo keeps backups.
@@ -58,19 +58,21 @@ Hard / unreliable work moves to Phase 2.
 
 ## Primary
 
-Hurricane Milton (or the locked primary event chosen for judging)
+Cycling downtown (`cycling_downtown`)
 
-Prepared research, route, camera plan, Earth Studio project, MP4.
+Picnic Lookout, Presidio Park → Arguello Blvd & Geary Blvd
+
+- Live Demo: H Company generates / imports route KMZ when available
+- Prepared research, camera plan, Earth Studio project, MP4, elevation fixture as available
 
 ## Backup
 
-Yosemite wingsuit:
+Yosemite wingsuit (`yosemite_backup`):
 
 Clouds Rest Peak → Yosemite Valley entrance (Tunnel View)
 
-- Team supplies KMZ path
-- **No altitude data on the KMZ path**
-- Camera / compiler must infer altitudes from terrain guidelines + shot intent
+- Team drops KMZ into `assets/golden/yosemite_backup/`
+- Camera / compiler + terrain service enforce safe altitudes
 - Follow Trail style is the natural fit
 
 Never depend on live internet for the backup path.
@@ -132,7 +134,7 @@ Phase 1 MUST support
 
 ✓ H Company Desktop Operator: warm session, **KMZ import**, open/play/save
 
-✓ NVIDIA NemoClaw real integration (https://github.com/NVIDIA/NemoClaw)
+✓ NVIDIA NemoClaw adapter mandatory behind ValidationPort (https://github.com/NVIDIA/NemoClaw); local allowlist fallback; advanced usage strongly recommended
 
 ✓ Review rubrics + soft pass / best-of retry (no hard ≥90 demo block)
 

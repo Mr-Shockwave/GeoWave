@@ -33,17 +33,21 @@ Priority when time is short:
 
 ## Primary
 
-Hurricane Milton (locked golden pack)
+Cycling downtown (`cycling_downtown`)
+
+Picnic Lookout, Presidio → Arguello Blvd & Geary Blvd
+
+Live Demo prefers H Company generating / importing the route KMZ.
 
 ## Backup
 
-Yosemite wingsuit
+Yosemite wingsuit (`yosemite_backup`)
 
 Clouds Rest Peak → Tunnel View (Yosemite Valley entrance)
 
-Prepared KMZ path **without altitude**
+Team drops prepared KMZ into `assets/golden/yosemite_backup/`
 
-Camera plan + terrain service infer safe altitudes
+Camera plan + terrain service enforce safe altitudes
 
 Never rely on live internet for backup.
 
@@ -55,7 +59,7 @@ Never rely on live internet for backup.
 
 User enters primary prompt (or one-click golden run)
 
-“Hurricane Milton”
+“Cycling downtown”
 
 ---
 
@@ -79,7 +83,7 @@ Constraint story ready (clearance floor)
 
 0:25
 
-Validation gate lights up (NemoClaw if available; else local allowlist)
+Validation gate lights up (NemoClaw preferred / mandatory adapter; local allowlist fallback)
 
 Irreversible action approved (import / open / apply project)
 
@@ -195,7 +199,7 @@ NemoClaw — validation (real integration when possible; local gate always)
 
 | Beat | Prefer | Guaranteed fallback |
 |------|--------|---------------------|
-| Research / route / camera / elevation | Live agents + DEM | Warm-cached golden artifacts + Milton elevation fixture |
+| Research / route / camera / elevation | Live agents + DEM | Warm-cached golden artifacts + cycling_downtown elevation fixture |
 | Earth Studio | Live CU KMZ import + keyframe apply + save ESP | Rehearsed CU; else open golden ESP; else cut to recording |
 | Interactive modification | Live patch + blend | Prerecorded modify beat |
 | Final video | Cool golden MP4 (and/or short live render) | Same MP4 from disk |
@@ -219,7 +223,7 @@ One architecture diagram / closer slide
 
 Prepared Yosemite KMZ (no altitude required)
 
-Cached Milton elevation fixture
+Cached cycling_downtown elevation fixture
 
 Never rely on live internet.
 

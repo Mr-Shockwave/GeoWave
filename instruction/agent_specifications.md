@@ -46,7 +46,7 @@ Animation objective
 
 Execution mode
 
-Scenario id (primary / yosemite_backup / lab)
+Scenario id (cycling_downtown / yosemite_backup / lab)
 
 Tools
 

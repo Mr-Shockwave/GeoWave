@@ -83,15 +83,18 @@ Central policy for irreversible actions, audit, auto-approval regimes — strong
 - Constraint engine already blocks the dangerous *creative* actions
 - If NemoClaw is unreachable, a coupled orchestrator freezes the whole demo
 
-## Policy for Phase 1a
-- Implement `ValidationPort` with `LocalAllowlistGate`:
-  - irreversible list: recording start, file overwrite, delete
+## Policy for Phase 1a (updated)
+
+- Implement `ValidationPort` with:
+  - **`NemoClawAdapter` — mandatory** (https://github.com/NVIDIA/NemoClaw); advanced policy strongly recommended
+  - **`LocalAllowlistGate` — always present** as fallback when NemoClaw is unreachable
+  - irreversible list: recording start, file overwrite, delete, KMZ import, render/export
   - auto vs human from config
-- Keep NemoClaw as optional adapter implementing the same port
-- Do **not** put NemoClaw in the happy-path critical section until Local gate is proven
+- Do **not** let a NemoClaw outage kill Demo Done — fall back to local allowlist, keep adapter wired and preferred
+- Talk track still names NemoClaw as the validation sponsor
 
 ## Coupling risk level
-**High if required at runtime; low if optional adapter.**
+**Medium if adapter mandatory + fallback present; high if live NemoClaw is the only gate.**
 
 ---
 
@@ -108,7 +111,7 @@ Phase 2 only. No types, states, or frontend dependencies in Phase 1a.
 | Our orchestrator + artifacts | required | required | required |
 | Constraint + terrain | required | required (replay audit) | required (unit tests) |
 | H Company live CUA | best | optional | mocked |
-| NemoClaw | optional | optional | mocked/local |
+| NemoClaw | required adapter (preferred live) | local allowlist fallback | mocked + adapter unit tests |
 | Earth Studio | best | optional (recording) | mocked screenshots / fixture ESP |
 | Network research | best | cached Milton research fixture | fixture |
 
@@ -130,10 +133,10 @@ Both can be true if the **talk track** names sponsors and the **code path** can 
 
 Recommended talk track:
 
-1. Show Milton flythrough magic
-2. Show constraint rejection of a suicidal mountain skim
+1. Show Cycling downtown flythrough magic
+2. Show constraint rejection of a suicidal hill skim
 3. Show artifact trail
-4. Then: “Execution via H Company adapter; policy via validation port (NemoClaw-ready)”
+4. Then: “Execution via H Company adapter; policy via NemoClaw (local allowlist fallback)”
 
 Not: “The system is H Company.”
 
@@ -144,9 +147,11 @@ Not: “The system is H Company.”
 1. No sponsor SDKs imported from `orchestrator/` core
 2. `tools/hcompany/` and `tools/nemoclaw/` are adapters only
 3. Schemas never require sponsor trace IDs (optional metadata allowed)
-4. `DRY_RUN=1` executes Milton path with fixtures
-5. Phase 1a Definition of Done does not include “NemoClaw integrated”
-6. Phase 1a Definition of Done does include “illegal terrain move blocked in unit test”
+4. `DRY_RUN=1` executes cycling_downtown path with fixtures
+5. Phase 1a Definition of Done **includes** “NemoClaw adapter wired behind ValidationPort”
+6. Phase 1a Definition of Done does **not** require advanced NemoClaw features on stage
+7. Phase 1a Definition of Done does include “illegal terrain move blocked in unit test”
+8. Phase 1a Definition of Done does include “local allowlist fallback keeps Demo alive if NemoClaw is down”
 
 ---
 
@@ -157,6 +162,6 @@ Not: “The system is H Company.”
 | Do we need desktop CU capability? | Yes |
 | Must that capability be H-branded in core? | No — adapter |
 | Do we need irreversible-action gating? | Yes |
-| Must that be NemoClaw on day one? | No — local allowlist first |
+| Must that be NemoClaw on day one? | **Adapter mandatory**; live advanced policy strongly recommended; local allowlist fallback required |
 | Is sponsor coupling the main technical risk? | No — Earth Studio keyframe control + terrain constraints are |
 | Is sponsor coupling the main *demo reliability* risk? | Yes, if live-path hard-requires them |

@@ -173,9 +173,9 @@ Input:
 
 Locked golden scenarios
 
-Primary: Hurricane Milton (or chosen primary event)
+Primary: Cycling downtown — Picnic Lookout → Arguello & Geary (`cycling_downtown`)
 
-Backup: Yosemite wingsuit Clouds Rest → Tunnel View (KMZ without altitude)
+Backup: Yosemite wingsuit Clouds Rest → Tunnel View (`yosemite_backup`)
 
 Optional lab: natural language / arbitrary KMZ
 

@@ -38,13 +38,15 @@ Prompt 2 — ~1.5h
 
 Golden scenario pack
 
-Primary (Hurricane Milton)
+Primary (Cycling downtown — Picnic Lookout → Arguello & Geary)
 
 Backup (Yosemite wingsuit Clouds Rest → Tunnel View)
 
-Prepared KMZ (no altitude)
+Primary KMZ: prefer live H Company generation in later prompts
 
-camera_plan, earthstudio project, MP4, expected reviews
+Backup KMZ: team drops into assets/golden/yosemite_backup/
+
+camera_plan, earthstudio project, MP4, expected reviews, elevation fixtures
 
 ---
 

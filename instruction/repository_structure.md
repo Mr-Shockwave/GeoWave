@@ -37,7 +37,7 @@ geostory-agent/
 
         golden/
 
-            primary/
+            cycling_downtown/
 
             yosemite_backup/
 
@@ -201,7 +201,7 @@ Example
 ```
 project/
 
-2026-07-11-hurricane-milton/
+2026-07-12-cycling-downtown/
 
 inputs/
 
@@ -222,13 +222,15 @@ memory/
 
 Prepared judging packs.
 
-primary/
+cycling_downtown/
 
-research, route/KMZ, elevation fixture, camera_plan, earthstudio (ESP), mp4, expected reviews
+README + elevation fixture + camera_plan + earthstudio (ESP) + mp4 + expected reviews as available
+
+Route KMZ: prefer live H Company generation for Demo; fixture KMZ optional later
 
 yosemite_backup/
 
-KMZ without altitude, camera_plan, earthstudio, mp4, expected reviews
+Team-supplied KMZ (drop-in), camera_plan, earthstudio, mp4, expected reviews, elevation fixture
 
 ---
 
@@ -322,4 +324,4 @@ Warm Earth Studio session checklist
 
 Backup recording checklist
 
-`DRY_RUN=1` Milton path with fixtures
+`DRY_RUN=1` cycling_downtown path with fixtures

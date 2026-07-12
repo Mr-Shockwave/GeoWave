@@ -19,13 +19,13 @@ When documents disagree, prefer the higher entry:
    - `error_taxonomy.md`
 4. Broader Phase 1 docs (`project_vision.md`, `phase1_implementation.md`, agent/tool/artifact specs, …)
 5. Demo reliability docs (`demo_strategy.md`, golden packs under `assets/golden/`)
-6. Phase 2 docs (`phase2_roadmap.md`, Gradium / multi-app directing)
+6. Phase 2 docs (`phase2_roadmap.md` — includes Phase 1a harden-beyond-MVP items; Gradium / multi-app directing)
 
 ---
 
 # Reading paths
 
-## Build the Milton Studio path
+## Build the Cycling downtown Studio path
 
 1. `phase1a_demo_scope.md`
 2. `state_machine.md`
@@ -60,6 +60,7 @@ When documents disagree, prefer the higher entry:
 | Primary deliverable | **Google Earth Studio project (ESP)** — mandatory |
 | Secondary deliverable | Cool **MP4** — important; golden pre-render allowed in Demo mode |
 | Demo reliability | Keep golden packs, Yosemite backup, Live-vs-Guaranteed table |
-| Validation | `ValidationPort`: local allowlist always works; **NemoClaw adapter** integrated when possible |
+| Validation | `ValidationPort`: **NemoClaw adapter mandatory**; local allowlist fallback if unreachable; advanced NemoClaw usage strongly recommended |
+| Primary scenario | `cycling_downtown` — Picnic Lookout → Arguello & Geary; backup `yosemite_backup` |
 | Sponsors | Adapters behind ports — see `sponsor_coupling.md` |
 | Terrain | Constraint engine + DEM service before any Studio keyframe apply |

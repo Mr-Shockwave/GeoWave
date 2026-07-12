@@ -1,0 +1,248 @@
+{
+  "$defs": {
+    "ArtifactKind": {
+      "enum": [
+        "project_config",
+        "research",
+        "route",
+        "elevation",
+        "camera_plan",
+        "keyframes",
+        "earthstudio",
+        "timeline_review",
+        "video_review",
+        "render",
+        "execution_trace",
+        "mod_intent",
+        "desktop_op"
+      ],
+      "title": "ArtifactKind",
+      "type": "string"
+    },
+    "ArtifactMeta": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "project_id": {
+          "title": "Project Id",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/ArtifactKind"
+        },
+        "parent_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Version"
+        },
+        "created_by": {
+          "title": "Created By",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "version": {
+          "default": "v1",
+          "title": "Version",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/ArtifactStatus",
+          "default": "created"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "review_score": {
+          "anyOf": [
+            {
+              "maximum": 100.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Review Score"
+        },
+        "dependencies": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Dependencies",
+          "type": "array"
+        },
+        "scenario_id": {
+          "$ref": "#/$defs/ScenarioId"
+        },
+        "mode": {
+          "$ref": "#/$defs/RunMode"
+        },
+        "extra": {
+          "additionalProperties": true,
+          "title": "Extra",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "project_id",
+        "kind",
+        "created_by",
+        "scenario_id",
+        "mode"
+      ],
+      "title": "ArtifactMeta",
+      "type": "object"
+    },
+    "ArtifactStatus": {
+      "enum": [
+        "created",
+        "reviewed",
+        "approved",
+        "consumed",
+        "archived"
+      ],
+      "title": "ArtifactStatus",
+      "type": "string"
+    },
+    "RubricScores": {
+      "properties": {
+        "target_visibility": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Target Visibility",
+          "type": "number"
+        },
+        "camera_motion": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Camera Motion",
+          "type": "number"
+        },
+        "composition": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Composition",
+          "type": "number"
+        },
+        "cinematic_language": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Cinematic Language",
+          "type": "number"
+        },
+        "story_continuity": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Story Continuity",
+          "type": "number"
+        },
+        "technical_quality": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Technical Quality",
+          "type": "number"
+        }
+      },
+      "required": [
+        "target_visibility",
+        "camera_motion",
+        "composition",
+        "cinematic_language",
+        "story_continuity",
+        "technical_quality"
+      ],
+      "title": "RubricScores",
+      "type": "object"
+    },
+    "RunMode": {
+      "enum": [
+        "demo",
+        "lab",
+        "product"
+      ],
+      "title": "RunMode",
+      "type": "string"
+    },
+    "ScenarioId": {
+      "enum": [
+        "cycling_downtown",
+        "yosemite_backup",
+        "lab"
+      ],
+      "title": "ScenarioId",
+      "type": "string"
+    }
+  },
+  "properties": {
+    "meta": {
+      "$ref": "#/$defs/ArtifactMeta"
+    },
+    "scores": {
+      "$ref": "#/$defs/RubricScores"
+    },
+    "overall_score": {
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Overall Score",
+      "type": "number"
+    },
+    "problems": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Problems",
+      "type": "array"
+    },
+    "suggestions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Suggestions",
+      "type": "array"
+    },
+    "retry_recommended": {
+      "default": false,
+      "title": "Retry Recommended",
+      "type": "boolean"
+    },
+    "gate_mode": {
+      "default": "demo_present",
+      "title": "Gate Mode",
+      "type": "string"
+    }
+  },
+  "required": [
+    "meta",
+    "scores",
+    "overall_score"
+  ],
+  "title": "TimelineReview",
+  "type": "object"
+}

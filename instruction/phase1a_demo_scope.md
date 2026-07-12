@@ -31,15 +31,23 @@ Google Earth Pro is **not** the Phase 1a executor. It may remain an optional res
 Primary prompt:
 
 ```text
-"Hurricane Milton"
+"Cycling downtown"
 ```
+
+Route (binding primary scenario `cycling_downtown`):
+
+Picnic Lookout, Presidio Park → Arguello Blvd & Geary Blvd (San Francisco downhill bicycle)
+
+Live Demo prefers H Company generating / importing the route KMZ when available.
 
 Also accepted in the same MVP template (same pipeline):
 
 - one named place
 - one short polyline / KML / KMZ trail
 
-Out of scope: multi-scene documentaries, reference-video mimicry, Premiere/AE.
+Backup scenario: `yosemite_backup` (Clouds Rest → Tunnel View). Team drops KMZ into `assets/golden/yosemite_backup/`.
+
+Out of scope: multi-scene documentaries, reference-video mimicry as planner input, Premiere/AE.
 
 ---
 
@@ -47,16 +55,16 @@ Out of scope: multi-scene documentaries, reference-video mimicry, Premiere/AE.
 
 Live or replay-backed (~2 minutes stage time):
 
-1. Research resolves Milton geography
-2. Route + elevation profile artifacts appear
+1. Research resolves Cycling downtown geography (Picnic Lookout → Arguello & Geary)
+2. Route + elevation profile artifacts appear (live KMZ via H Company preferred)
 3. Camera plan (3–6 shots) passes terrain clearance
 4. H Company operates **Google Earth Studio**: import KMZ, upsert keyframes, save project
 5. Timeline review score shown
 6. One interactive modification demo, e.g.  
-   “Zoom faster through the landfall section”  
+   “Zoom faster through the descent section”  
    → agent patches that segment and **smooth-reconnects** to the unchanged forward path
 7. Deliverables: **Earth Studio project (ESP) mandatory**; cool **MP4 important** (live or golden)
-8. Validation gate visible (local allowlist always; NemoClaw adapter when available)
+8. Validation gate visible: **NemoClaw adapter mandatory**; local allowlist is fallback if NemoClaw is unreachable; advanced NemoClaw policy strongly recommended
 
 Backup mandatory: prerecorded Studio run + modification example + golden ESP/MP4 packs (incl. Yosemite).
 
@@ -64,7 +72,7 @@ Backup mandatory: prerecorded Studio run + modification example + golden ESP/MP4
 
 # In scope
 
-- Artifact-first Milton (or single-place / trail) path
+- Artifact-first Cycling downtown (or single-place / trail) path
 - Earth Studio semantic keyframe ops (not pixel planning)
 - Terrain elevation service for clearance + terrain shape along path
 - Constraint engine (`MIN_CLEARANCE_M`, motion envelopes)
@@ -72,7 +80,7 @@ Backup mandatory: prerecorded Studio run + modification example + golden ESP/MP4
 - Timeline review (primary) before expensive render
 - **Interactive modification loop** (NL edit → patch → blend → constrain → apply)
 - Human-editable Studio project as first-class outcome
-- `ValidationPort`: local allowlist always; NemoClaw adapter when possible (same interface)
+- `ValidationPort`: **NemoClaw adapter mandatory** (https://github.com/NVIDIA/NemoClaw); local allowlist always present as fallback; advanced NemoClaw usage optional but strongly recommended
 - Demo / Lab / Product modes and golden packs (see `demo_strategy.md`)
 - Thin status UI: artifacts, scores, “modify” input
 
@@ -85,7 +93,7 @@ Backup mandatory: prerecorded Studio run + modification example + golden ESP/MP4
 - Gradium voice
 - Premiere / AE / Blender
 - Memory promotion / auto guideline learning
-- Hard runtime dependency on live NemoClaw (adapter is in-scope; outage must not kill demo)
+- Demo death if NemoClaw is briefly unreachable (adapter is mandatory; local allowlist fallback must keep Demo alive)
 - Polished multi-page product UI
 
 ---
@@ -117,13 +125,14 @@ AI may propose silly moves. **Code makes them illegal.**
 
 # Acceptance tests
 
-1. Milton research + route with elevation profile
+1. Cycling downtown research + route with elevation profile
 2. Camera plan compiles to Studio `KEYFRAME_UPSERT` ops
 3. Forced 5m AGL hill skim rejected by constraints (never sent to H Company)
 4. Studio: open → import KMZ → apply ≥3 keyframes → save → verify
 5. NL modification “zoom faster in section X” produces new camera_plan version with blend window
 6. Post-mod path is C1-ish smooth at join points (no instant heading/alt jumps beyond envelopes)
 7. Dry-run works with MockExecutor + fixture DEM
+8. NemoClaw adapter is wired behind `ValidationPort` (local allowlist fallback tested)
 
 ---
 
