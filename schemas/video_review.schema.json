@@ -245,6 +245,25 @@
       "default": "golden_mp4",
       "title": "Source",
       "type": "string"
+    },
+    "gate_label": {
+      "default": "DEMO_PRESENT",
+      "title": "Gate Label",
+      "type": "string"
+    },
+    "problems": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Problems",
+      "type": "array"
+    },
+    "suggestions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Suggestions",
+      "type": "array"
     }
   },
   "required": [

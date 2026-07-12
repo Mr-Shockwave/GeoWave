@@ -1,4 +1,4 @@
-"""Decision pipeline: Research → Route → Elevation → Camera → Keyframes."""
+"""Decision pipeline: Research → Route → Elevation → Camera → Keyframes → Review."""
 
 from __future__ import annotations
 
@@ -8,6 +8,7 @@ from pathlib import Path
 from geowave.agents.camera import run_camera
 from geowave.agents.compile import run_compile
 from geowave.agents.research import run_research
+from geowave.agents.review import run_review
 from geowave.agents.route import run_route
 from geowave.artifacts.store import ArtifactStore
 from geowave.config import Settings, get_settings
@@ -15,6 +16,7 @@ from geowave.elevation.service import build_elevation_profile
 from geowave.llm import LlmNotConfiguredError, build_llm
 from geowave.models.common import ArtifactKind
 from geowave.models.project import ProjectConfig
+from geowave.models.review import TimelineReview, VideoReview
 from geowave.models.route import RouteArtifact
 
 
@@ -29,6 +31,10 @@ class PlanResult:
     camera_path: Path
     keyframes_path: Path
     studio_ops_path: Path
+    timeline_review_path: Path
+    video_review_path: Path
+    timeline_review: TimelineReview
+    video_review: VideoReview
 
 
 def resolve_live(settings: Settings, *, force_fixture: bool = False, force_live: bool = False) -> bool:
@@ -102,6 +108,14 @@ def run_plan(
         golden_root=golden_root,
     )
     keyframes_path, studio_ops_path = run_compile(project_dir, settings=settings)
+
+    # Auto review at end of plan: prefer same LLM when live; else heuristic.
+    timeline_path, video_path, timeline, video = run_review(
+        project_dir,
+        settings=settings,
+        llm=llm,
+        prefer_llm=live,
+    )
     return PlanResult(
         project_dir=project_dir,
         live=live,
@@ -112,4 +126,8 @@ def run_plan(
         camera_path=camera_path,
         keyframes_path=keyframes_path,
         studio_ops_path=studio_ops_path,
+        timeline_review_path=timeline_path,
+        video_review_path=video_path,
+        timeline_review=timeline,
+        video_review=video,
     )

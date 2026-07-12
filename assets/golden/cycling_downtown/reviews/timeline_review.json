@@ -33,5 +33,6 @@
     "Keep top-down shot AGL above canopy using DEM when live"
   ],
   "retry_recommended": false,
-  "gate_mode": "demo_present"
+  "gate_mode": "demo_present",
+  "gate_label": "DEMO_PRESENT"
 }

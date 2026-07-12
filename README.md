@@ -19,11 +19,17 @@ uv run geowave init --scenario cycling_downtown
 uv run geowave plan project/<your-project>          # live if OPENAI_API_KEY set
 uv run geowave plan project/<your-project> --fixture
 uv run geowave compile project/<your-project>       # recompile keyframes only
-uv run uvicorn geowave.api.app:app --reload
+uv run geowave serve                                # FastAPI :8000 for the UI
+# other terminal:
+cd frontend && npm install && npm run dev           # Vite :5173 (proxies /api)
 uv run pytest
 ```
 
 `plan` defaults to **live** when an LLM is configured (`OPENAI_API_KEY`, or `HCOMPANY_BASE_URL` if native chat exists). Use `--fixture` for offline golden packs.
+
+### Thin UI (Prompt 8)
+
+Project / Review / Settings tabs. **Run golden primary** calls `POST /runs` (plan + execute). Polls `/ui/bootstrap` every 1.5s. Cancel stops between stages. Phase 2 teasers are visible but disabled.
 
 ## Elevation (Prompt 3)
 

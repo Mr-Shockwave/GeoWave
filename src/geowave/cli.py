@@ -81,6 +81,48 @@ def plan_cmd(
     print(f"  camera:     {result.camera_path}")
     print(f"  keyframes:  {result.keyframes_path}")
     print(f"  studio_ops: {result.studio_ops_path}")
+    t = result.timeline_review
+    v = result.video_review
+    print(
+        f"  timeline:   {result.timeline_review_path} "
+        f"score={t.overall_score:.1f} [{t.gate_label}] (≥80 DEMO_PRESENT)"
+    )
+    print(
+        f"  video:      {result.video_review_path} "
+        f"score={v.overall_score:.1f} [{v.gate_label}]"
+    )
+
+
+@app.command("review")
+def review_cmd(
+    project: Path = typer.Argument(..., help="Path to project directory"),
+    fixture: bool = typer.Option(
+        False,
+        "--fixture",
+        help="Force heuristic scoring (no LLM)",
+    ),
+) -> None:
+    """Score timeline + video (LLM preferred; soft numeric thresholds)."""
+    from geowave.agents.review import run_review
+
+    t_path, v_path, timeline, video = run_review(project, prefer_llm=not fixture)
+    print("[green]Review complete[/green]")
+    print(
+        f"  timeline: {t_path}  overall={timeline.overall_score:.1f} "
+        f"gate={timeline.gate_label}  retry={timeline.retry_recommended}"
+    )
+    print(
+        f"  video:    {v_path}  overall={video.overall_score:.1f} "
+        f"gate={video.gate_label}"
+    )
+    if timeline.problems:
+        print("  problems:")
+        for p in timeline.problems[:5]:
+            print(f"    - {p}")
+    if timeline.suggestions:
+        print("  suggestions:")
+        for s in timeline.suggestions[:5]:
+            print(f"    - {s}")
 
 
 @app.command("compile")
@@ -162,6 +204,19 @@ def execute_cmd(
     print(f"  trace:        {result.trace_path}")
     if result.dry_run and live_desktop and not result.holo_found:
         print("[yellow]holo not found on PATH — install HoloDesktop CLI and re-run[/yellow]")
+
+
+@app.command("serve")
+def serve_cmd(
+    host: str = typer.Option("127.0.0.1", help="Bind host"),
+    port: int = typer.Option(8000, help="Bind port"),
+) -> None:
+    """Run FastAPI for the thin UI (Vite proxies /api → this)."""
+    import uvicorn
+
+    print(f"[green]GeoWave API[/green] http://{host}:{port}")
+    print("  Frontend: cd frontend && npm run dev  → http://127.0.0.1:5173")
+    uvicorn.run("geowave.api.app:app", host=host, port=port, reload=False)
 
 
 @app.command("version")

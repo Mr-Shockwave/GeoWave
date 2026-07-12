@@ -24,6 +24,17 @@ class RubricScores(BaseModel):
         )
 
 
+def gate_label_for_score(overall: float) -> str:
+    """Numeric-threshold labels (Demo does not hard-block on these)."""
+    if overall >= 90:
+        return "AUTONOMY_READY"  # Phase 2 aspirational
+    if overall >= 80:
+        return "DEMO_PRESENT"  # soft Demo present
+    if overall >= 70:
+        return "LAB_RETRY"
+    return "MAJOR_REVISION"
+
+
 class TimelineReview(BaseModel):
     meta: ArtifactMeta
     scores: RubricScores
@@ -32,6 +43,7 @@ class TimelineReview(BaseModel):
     suggestions: list[str] = Field(default_factory=list)
     retry_recommended: bool = False
     gate_mode: str = "demo_present"
+    gate_label: str = "DEMO_PRESENT"
 
 
 class VideoReview(BaseModel):
@@ -41,3 +53,6 @@ class VideoReview(BaseModel):
     visual_stability: float | None = Field(default=None, ge=0, le=100)
     smoothness: float | None = Field(default=None, ge=0, le=100)
     source: str = "golden_mp4"
+    gate_label: str = "DEMO_PRESENT"
+    problems: list[str] = Field(default_factory=list)
+    suggestions: list[str] = Field(default_factory=list)

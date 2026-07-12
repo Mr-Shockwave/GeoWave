@@ -26,5 +26,8 @@
   "overall_score": 78.95,
   "visual_stability": 79,
   "smoothness": 77,
-  "source": "pending_local_mp4"
+  "source": "pending_local_mp4",
+  "gate_label": "LAB_RETRY",
+  "problems": ["Local MP4 not yet present in golden pack"],
+  "suggestions": ["Add assets/golden/yosemite_backup/render/final.mp4 when available"]
 }

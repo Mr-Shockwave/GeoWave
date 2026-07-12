@@ -33,5 +33,6 @@
     "Prefer Follow Trail keyframes densified from route.json subsample"
   ],
   "retry_recommended": false,
-  "gate_mode": "demo_present"
+  "gate_mode": "demo_present",
+  "gate_label": "DEMO_PRESENT"
 }

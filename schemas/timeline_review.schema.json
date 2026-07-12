@@ -236,6 +236,11 @@
       "default": "demo_present",
       "title": "Gate Mode",
       "type": "string"
+    },
+    "gate_label": {
+      "default": "DEMO_PRESENT",
+      "title": "Gate Label",
+      "type": "string"
     }
   },
   "required": [
