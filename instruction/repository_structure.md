@@ -1,6 +1,8 @@
 # Repository Structure
 
-Version: Phase 1 Demo-Safe
+Version: Phase 1 Demo-Safe + Phase 1a contracts
+
+Authority: see `00_index.md`
 
 ---
 
@@ -52,11 +54,15 @@ Architecture notes for humans.
 
 Never contains executable code.
 
+Phase 1 planning sources may live under `instruction/` until promoted into `docs/`.
+
 ---
 
 # instruction/
 
-Canonical Phase 1 / Phase 2 instruction markdown (this folder).
+Canonical Phase 1 / Phase 1a / Phase 2 instruction markdown (this folder).
+
+Start at `00_index.md`.
 
 ---
 
@@ -66,9 +72,11 @@ Project-wide schemas.
 
 Examples
 
-camera_plan.yaml
+camera_plan.schema.yaml
 
 keyframes.schema.json
+
+timeline_review.schema.yaml
 
 review.schema.yaml
 
@@ -77,6 +85,14 @@ memory.schema.yaml
 project.schema.yaml
 
 route.schema.yaml
+
+desktop_op.schema.yaml
+
+execution_trace.schema.yaml
+
+elevation_profile.schema.yaml
+
+mod_intent.schema.yaml
 
 ---
 
@@ -146,9 +162,13 @@ KMZ parser
 
 Video parser
 
-H Company Computer Use client
+Terrain elevation / DEM sampler
 
-NemoClaw client (https://github.com/NVIDIA/NemoClaw)
+H Company adapter (`DesktopExecutor`)
+
+NemoClaw adapter (`ValidationPort`)
+
+Local allowlist gate (`ValidationPort`)
 
 ---
 
@@ -167,6 +187,8 @@ Validation manager
 Mode manager (Demo / Lab / Product)
 
 Artifact dispatcher
+
+Constraint engine (terrain clearance + motion envelopes)
 
 ---
 
@@ -202,7 +224,7 @@ Prepared judging packs.
 
 primary/
 
-research, route/KMZ, camera_plan, earthstudio, mp4, expected reviews
+research, route/KMZ, elevation fixture, camera_plan, earthstudio (ESP), mp4, expected reviews
 
 yosemite_backup/
 
@@ -217,6 +239,8 @@ research/
 
 routes/
 
+elevation/
+
 camera/
 
 keyframes/
@@ -228,6 +252,10 @@ timeline_review/
 video_review/
 
 render/
+
+execution/
+
+mods/
 ```
 
 Everything is versioned.
@@ -262,7 +290,9 @@ Scoring Rubrics
 
 Safety Rules
 
-Demo NemoClaw allowlist notes
+Demo NemoClaw / local allowlist notes
+
+Seed cinematic rules may also live in `instruction/cinematic_drone_rules.md` until promoted here.
 
 ---
 
@@ -278,6 +308,10 @@ CU warm-session smoke tests.
 
 NemoClaw allowlist smoke tests.
 
+Terrain clearance unit tests (illegal skim never reaches H Company).
+
+Modification blend discontinuity tests.
+
 ---
 
 # Scripts
@@ -287,3 +321,5 @@ Judging dry-run helpers
 Warm Earth Studio session checklist
 
 Backup recording checklist
+
+`DRY_RUN=1` Milton path with fixtures

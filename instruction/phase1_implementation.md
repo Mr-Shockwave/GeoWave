@@ -12,14 +12,18 @@ Estimated Development Time
 
 Phase 1 produces a **guaranteed-judging** GeoStory demo that still looks like an AI cinematographer.
 
+Binding construction details: `phase1a_demo_scope.md` and `00_index.md`.
+
 Priority order (when tradeoffs collide):
 
-1. Final video looks cool
-2. Live H Company Earth Studio operation (KMZ import required in judging)
-3. Live research / route / camera on stage
-4. Real NVIDIA NemoClaw validation on irreversible actions
+1. Editable Earth Studio project (ESP) + cool final video (golden MP4 OK in Demo)
+2. Live H Company Earth Studio operation (KMZ import required; keyframes when possible)
+3. Terrain-constrained camera plan (illegal skims never reach H Company)
+4. Live research / route / elevation / camera on stage
+5. ValidationPort: local allowlist always; NemoClaw adapter when possible
+6. Interactive modify + blend if time
 
-Phase 1 is NOT open-world full autonomy and NOT reliable CU keyframe artistry.
+Phase 1 is NOT open-world full autonomy. Lab pushes CU keyframe reliability; Demo keeps backups.
 
 Hard / unreliable work moves to Phase 2.
 
@@ -29,12 +33,13 @@ Hard / unreliable work moves to Phase 2.
 
 ## Demo mode (default for judging)
 
-- Golden scenario pack (artifacts + Earth Studio project + MP4)
+- Golden scenario pack (artifacts + Earth Studio project + MP4 + elevation fixture)
 - Decision agents may run live or warm-cache; live run is a bonus
-- H Company performs a short, rehearsed CU sequence including **KMZ import**
-- Final MP4 may be pre-rendered (cool video beats cold live render)
-- NemoClaw uses a demo allowlist Auto Approval policy
+- H Company performs a short, rehearsed CU sequence including **KMZ import** (keyframes when reliable)
+- **ESP is the primary deliverable**; final MP4 may be pre-rendered (cool video beats cold live render)
+- ValidationPort: NemoClaw when available, else local allowlist Auto Approval
 - Soft review gates; no ≥90 deadlock
+- Optional modify/blend beat; prerecorded fallback if live CU flakes
 
 ## Lab mode
 

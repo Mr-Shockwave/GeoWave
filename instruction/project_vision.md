@@ -2,7 +2,9 @@
 
 Version: MVP v1 Demo-Safe
 
-Status: Phase 1
+Status: Phase 1 / Phase 1a
+
+Authority: see `00_index.md`
 
 ---
 
@@ -94,46 +96,44 @@ Phase 1 may scaffold memory; live learning is not required for Demo Done.
 
 # Core Sponsors
 
+Sponsors are **adapters behind ports we own**. See `sponsor_coupling.md`.
+
 ## H Company
 
 Responsible for desktop interaction.
 
 It controls browser applications and desktop applications through Computer Use.
 
-Phase 1 judging responsibilities:
+Phase 1 / 1a responsibilities:
 
-- operating Google Earth Studio on a warm session
+- operating Google Earth Studio (warm session for judging)
 - importing KMZ
-- opening / playing prepared or generated projects
-- saving when required
-
-Phase 2 responsibilities:
-
-- full keyframe authorship from plans
-- smoothness fine-tuning in the UI
-- cold-session reliability
+- writing / updating keyframes from Layer-A semantic ops
+- saving the editable Studio project (ESP)
+- optional render when reliable
 
 H Company never determines cinematic language.
 
-It only executes.
+It only executes behind `DesktopExecutor` (live adapter or `MockExecutor` for CI / backup).
 
 ---
 
 ## NVIDIA NemoClaw
 
-Responsible for validation.
-
-Phase 1 requires a **real** integration with the upstream project:
+Responsible for validation of irreversible actions.
 
 https://github.com/NVIDIA/NemoClaw
 
-Every irreversible action passes through validation.
+**Both paths are first-class:**
+
+1. **Local allowlist gate** — always available for Demo Done and dry-run
+2. **NemoClaw adapter** — integrate when possible; same `ValidationPort` interface
+
+Every irreversible action passes through validation (local and/or NemoClaw).
 
 Examples:
 
-Generate project
-
-Overwrite project
+Generate / overwrite project
 
 Import into Earth Studio
 
@@ -148,6 +148,8 @@ Network access
 Auto Approval enables policy-based approval (demo allowlist for judging).
 
 Manual mode pauses for user confirmation.
+
+Talk track names NemoClaw; demo reliability must not require it live.
 
 ---
 
@@ -165,7 +167,7 @@ Interactive directing.
 
 # Phase 1 Goal
 
-Ship a demo-safe judging experience (~1:30) that is still cool and useful.
+Ship a demo-safe judging experience that is still cool and useful (~1:30–2:00).
 
 Input:
 
@@ -177,17 +179,21 @@ Backup: Yosemite wingsuit Clouds Rest → Tunnel View (KMZ without altitude)
 
 Optional lab: natural language / arbitrary KMZ
 
-Output:
+Interactive modifications after first cut, e.g. “zoom faster in this section”
 
-Cool final MP4 (pre-rendered golden allowed in Demo mode)
+Output (priority):
 
-Visible artifact spine
+1. **Google Earth Studio project (ESP)** — primary, user-editable keyframes (mandatory)
+2. **Cool MP4** — important; pre-rendered golden allowed in Demo mode; live render is a bonus
+3. Visible artifact spine (research, route, elevation profile, camera plan, reviews)
+4. H Company Studio beat (KMZ import + keyframe apply when possible)
+5. Validation beat (local allowlist and/or NemoClaw)
 
-H Company KMZ import beat
+Terrain elevation sampling (MapLibre-compatible DEM / equivalent) constrains camera altitude before keyframes are applied.
 
-NemoClaw approval beat
+Agent modifications patch a time window and blend forward so the remaining path reconnects smoothly.
 
-Optional Product mode: Research + KMZ + Camera Plan brief
+Optional Product mode: Research + KMZ + Camera Plan brief even without perfect CU.
 
 ---
 
@@ -196,8 +202,6 @@ Optional Product mode: Research + KMZ + Camera Plan brief
 Phase 1 intentionally excludes or defers:
 
 Open-world exact disaster-footprint geolocation as a hard requirement
-
-Full CU keyframe artistry and smoothness fine-tuning as the quality path
 
 Hard score ≥90 deadlock before export
 
@@ -229,19 +233,25 @@ These belong to Phase 2 (or later).
 
 Judges see:
 
-Research / plan artifacts (live preferred)
+Research / plan / elevation artifacts (live preferred; golden OK)
 
-H Company import KMZ and Earth Studio motion
+H Company operating Earth Studio (KMZ import; keyframes when possible)
 
-NemoClaw validation
+Editable ESP as the primary deliverable
 
-Cool final animation
+Cool final animation (golden MP4 allowed)
+
+Validation gate (local allowlist and/or NemoClaw)
+
+Optional: one interactive modification + smooth blend
 
 Without requiring perfect open-world autonomy.
 
 ## Lab Done
 
-Compiler → CU apply attempted with measurable success rate.
+Compiler → CU keyframe apply attempted with measurable success rate.
+
+Terrain constraint rejects illegal skim in unit test.
 
 ## Product Done
 
