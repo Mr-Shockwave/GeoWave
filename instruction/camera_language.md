@@ -108,17 +108,31 @@ Trail explanation
 
 Wingsuit / descent paths
 
+Bicycle downhill
+
 Requires
 
 Valid KML/KMZ path geometry
 
 Altitude on the KMZ is optional in Phase 1.
 
-If elevation is missing (Yosemite backup):
+If elevation is missing (Yosemite Tour altitudes were 0; cycling live KMZ later):
 
 ↓
 
-Keyframe Compiler infers altitude from guidelines + terrain heuristics
+Keyframe Compiler + terrain elevation service infer / constrain altitude
+
+### Trail camera styles (Phase 1a)
+
+**F1 race drone** (default for trail demos)
+
+- Target moves with the trail / rider
+- Camera relative bearing cycles: back → front (clockwise), high front → back, then back → front (counterclockwise) as time allows
+- Zoom as needed for readability; never below clearance floor
+
+**First-person**
+
+- Referenced alternate; optional insert; not required in short golden cuts
 
 ---
 
@@ -208,17 +222,13 @@ Why?
 
 # Phase 1 Scenario Notes
 
-Primary golden scenario
+Primary golden scenario (`cycling_downtown`)
 
-Use prepared camera_plan that matches the cool MP4.
+15s F1-drone camera_plan; approximate route.json; live KMZ via H Company later.
 
-Yosemite backup
+Yosemite backup (`yosemite_backup`)
 
-Follow Trail from Clouds Rest toward Tunnel View
-
-No path altitude in KMZ
-
-Emphasize descent / valley reveal without claiming survey-grade elevations
+30s F1-drone plan; KMZ Tour → route.json subsample; synthetic elevation until DEM.
 
 ---
 

@@ -1,23 +1,23 @@
 # Golden: cycling_downtown (PRIMARY)
 
-Prompt: **Cycling downtown**
+Prompt: **Cycling downtown** (15s)  
+Styles: **F1 race drone** (primary), **first-person** (referenced)
 
-Route: Picnic Lookout, Presidio Park → Arguello Blvd & Geary Blvd (San Francisco)
+Route: Picnic Lookout, Presidio → Arguello Blvd & Geary Blvd
 
-## Expected contents (filled in Prompt 2+)
+## Pack contents
 
 | Asset | Status |
 |-------|--------|
-| `README.md` | this file |
-| `route.kmz` | **Prefer live H Company generation** in Demo; optional fixture later |
-| `elevation_profile.json` | fixture for DRY_RUN / offline |
-| `camera_plan.yaml` | Prompt 2 |
-| `research.md` | Prompt 2 |
-| `earthstudio/` ESP | Prompt 2 |
-| `render/final.mp4` | Prompt 2 (gitignored if large) |
-| `reviews/` expected scores | Prompt 2 |
+| `research.md` | fixture |
+| `route.json` | approximate agent-test polyline (no committed KMZ) |
+| `elevation_profile.json` | synthetic fixture |
+| `camera_plan.yaml` | 15s F1-drone shot list |
+| `reviews/timeline_review.json` | mid ~80 |
+| `reviews/video_review.json` | mid ~80 |
+| `earthstudio/*.esp` | **local only** (gitignored) |
+| `render/final.mp4` | **local only** (gitignored) |
 
-## Notes
+## Live Demo note
 
-- On-bike reference video is **out of planner scope** for Phase 1a (keep local / private if used for editing the cool MP4).
-- Do not hard-require a committed KMZ for this scenario.
+Prefer H Company to generate/import the real path KMZ later. Optional: add `endpoints.override.json` with your precise pins.

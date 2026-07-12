@@ -1,0 +1,171 @@
+{
+  "meta": {
+    "id": "golden-yosemite-route-v1",
+    "project_id": "golden-yosemite_backup",
+    "kind": "route",
+    "parent_version": null,
+    "created_by": "geowave.prompt2",
+    "created_at": "2026-07-12T08:58:24.251865Z",
+    "version": "v1",
+    "status": "created",
+    "confidence": 0.7,
+    "review_score": null,
+    "dependencies": [],
+    "scenario_id": "yosemite_backup",
+    "mode": "demo",
+    "extra": {
+      "source_format": "gx:Tour LookAt"
+    }
+  },
+  "points": [
+    {
+      "latitude": 37.76794510034561,
+      "longitude": -119.4895714328499,
+      "elevation_m": null,
+      "name": null
+    },
+    {
+      "latitude": 37.76648636637169,
+      "longitude": -119.5005192662097,
+      "elevation_m": null,
+      "name": null
+    },
+    {
+      "latitude": 37.76514574582224,
+      "longitude": -119.5092327647977,
+      "elevation_m": null,
+      "name": null
+    },
+    {
+      "latitude": 37.76618851161074,
+      "longitude": -119.5202828202639,
+      "elevation_m": null,
+      "name": null
+    },
+    {
+      "latitude": 37.76249676388674,
+      "longitude": -119.5301570503987,
+      "elevation_m": null,
+      "name": null
+    },
+    {
+      "latitude": 37.75730487727677,
+      "longitude": -119.53609835717,
+      "elevation_m": null,
+      "name": null
+    },
+    {
+      "latitude": 37.75043490276621,
+      "longitude": -119.5385415180757,
+      "elevation_m": null,
+      "name": null
+    },
+    {
+      "latitude": 37.74409151294413,
+      "longitude": -119.546317978156,
+      "elevation_m": null,
+      "name": null
+    },
+    {
+      "latitude": 37.74063698878469,
+      "longitude": -119.5542336687897,
+      "elevation_m": null,
+      "name": null
+    },
+    {
+      "latitude": 37.73906281573696,
+      "longitude": -119.5649912328287,
+      "elevation_m": null,
+      "name": null
+    },
+    {
+      "latitude": 37.7432805145493,
+      "longitude": -119.57353525922,
+      "elevation_m": null,
+      "name": null
+    },
+    {
+      "latitude": 37.7472340188939,
+      "longitude": -119.5809309814487,
+      "elevation_m": null,
+      "name": null
+    },
+    {
+      "latitude": 37.74818953252903,
+      "longitude": -119.5920610291532,
+      "elevation_m": null,
+      "name": null
+    },
+    {
+      "latitude": 37.74699362633747,
+      "longitude": -119.5990360848828,
+      "elevation_m": null,
+      "name": null
+    },
+    {
+      "latitude": 37.73896929557149,
+      "longitude": -119.6028501763395,
+      "elevation_m": null,
+      "name": null
+    },
+    {
+      "latitude": 37.73130690418221,
+      "longitude": -119.6072639414478,
+      "elevation_m": null,
+      "name": null
+    },
+    {
+      "latitude": 37.72569030244485,
+      "longitude": -119.6125531854916,
+      "elevation_m": null,
+      "name": null
+    },
+    {
+      "latitude": 37.72253620744068,
+      "longitude": -119.6228309747317,
+      "elevation_m": null,
+      "name": null
+    },
+    {
+      "latitude": 37.72101808973739,
+      "longitude": -119.633879668166,
+      "elevation_m": null,
+      "name": null
+    },
+    {
+      "latitude": 37.72133722079445,
+      "longitude": -119.6429421869268,
+      "elevation_m": null,
+      "name": null
+    },
+    {
+      "latitude": 37.72185957262356,
+      "longitude": -119.6541076669695,
+      "elevation_m": null,
+      "name": null
+    },
+    {
+      "latitude": 37.71896796771122,
+      "longitude": -119.6642995806899,
+      "elevation_m": null,
+      "name": null
+    },
+    {
+      "latitude": 37.71459018181846,
+      "longitude": -119.6713358853814,
+      "elevation_m": null,
+      "name": null
+    },
+    {
+      "latitude": 37.71776018587034,
+      "longitude": -119.6805627613849,
+      "elevation_m": null,
+      "name": null
+    }
+  ],
+  "distance_m": null,
+  "estimated_duration_s": 30.0,
+  "source": "assets/golden/yosemite_backup/route.kmz (gx:Tour LookAt subsample)",
+  "kmz_path": "assets/golden/yosemite_backup/route.kmz",
+  "confidence": 0.7
+}

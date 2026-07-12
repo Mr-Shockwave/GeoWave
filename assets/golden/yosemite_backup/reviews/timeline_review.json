@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "id": "golden-yosemite-timeline-review-v1",
+    "project_id": "golden-yosemite_backup",
+    "kind": "timeline_review",
+    "parent_version": null,
+    "created_by": "geowave.prompt2",
+    "created_at": "2026-07-12T00:00:00Z",
+    "version": "v1",
+    "status": "created",
+    "confidence": 0.68,
+    "review_score": 80.2,
+    "dependencies": ["golden-yosemite-camera-v1"],
+    "scenario_id": "yosemite_backup",
+    "mode": "demo",
+    "extra": {}
+  },
+  "scores": {
+    "target_visibility": 81,
+    "camera_motion": 77,
+    "composition": 80,
+    "cinematic_language": 83,
+    "story_continuity": 82,
+    "technical_quality": 78
+  },
+  "overall_score": 80.2,
+  "problems": [
+    "Source KMZ is a Tour with altitude=0; elevations are synthetic",
+    "30s compression may feel fast vs original tour pacing"
+  ],
+  "suggestions": [
+    "Validate all keyframe AGL against live DEM before Studio apply",
+    "Prefer Follow Trail keyframes densified from route.json subsample"
+  ],
+  "retry_recommended": false,
+  "gate_mode": "demo_present"
+}

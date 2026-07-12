@@ -1,15 +1,25 @@
 # Golden: yosemite_backup
 
-Prompt: Yosemite wingsuit — Clouds Rest Peak → Tunnel View
+Prompt: Yosemite wingsuit — Clouds Rest → Tunnel View (**30s**)  
+Styles: **F1 race drone** (primary), **first-person** (referenced)
 
-## Drop your KMZ here
+## Your drop-in
 
-Place the prepared trail file in this folder, e.g.:
+- `route.kmz` — present locally (gitignored). Parsed into committed `route.json` subsample.
 
-- `route.kmz` or `route.kml`
+## Pack contents
 
-No other placeholders are required from scaffolding.
+| Asset | Status |
+|-------|--------|
+| `route.kmz` | local (you) |
+| `route.json` | 24-point subsample from Tour LookAts |
+| `research.md` | fixture |
+| `elevation_profile.json` | synthetic (KMZ altitudes were 0) |
+| `camera_plan.yaml` | 30s F1-drone shot list |
+| `reviews/*` | mid ~80 |
+| `earthstudio/*.esp` | local only |
+| `render/final.mp4` | local only |
 
-## Later (Prompt 2+)
+## Note
 
-`camera_plan.yaml`, ESP, MP4, elevation fixture, expected reviews.
+Source KMZ is a `gx:Tour`, not a LineString. LookAt `altitude` values are 0 — treat elevation as missing and use the synthetic profile / later DEM.

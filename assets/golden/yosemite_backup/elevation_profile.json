@@ -1,0 +1,96 @@
+{
+  "meta": {
+    "id": "golden-yosemite-elevation-v1",
+    "project_id": "golden-yosemite_backup",
+    "kind": "elevation",
+    "parent_version": null,
+    "created_by": "geowave.prompt2",
+    "created_at": "2026-07-12T08:58:09.528084Z",
+    "version": "v1",
+    "status": "created",
+    "confidence": 0.5,
+    "review_score": null,
+    "dependencies": [],
+    "scenario_id": "yosemite_backup",
+    "mode": "demo",
+    "extra": {
+      "note": "Synthetic fixture \u2014 KMZ LookAt altitude was 0"
+    }
+  },
+  "samples": [
+    {
+      "latitude": 37.76794510034561,
+      "longitude": -119.4895714328499,
+      "terrain_elev_m": 2800.0,
+      "along_track_m": 0.0
+    },
+    {
+      "latitude": 37.76477681253387,
+      "longitude": -119.5114418751596,
+      "terrain_elev_m": 2676.4,
+      "along_track_m": 1636.4
+    },
+    {
+      "latitude": 37.76249676388674,
+      "longitude": -119.5301570503987,
+      "terrain_elev_m": 2552.7,
+      "along_track_m": 3272.7
+    },
+    {
+      "latitude": 37.74928707000441,
+      "longitude": -119.5403073022581,
+      "terrain_elev_m": 2429.1,
+      "along_track_m": 4909.1
+    },
+    {
+      "latitude": 37.73922395628239,
+      "longitude": -119.5583374052317,
+      "terrain_elev_m": 2305.5,
+      "along_track_m": 6545.5
+    },
+    {
+      "latitude": 37.74525946063522,
+      "longitude": -119.5772482295531,
+      "terrain_elev_m": 2181.8,
+      "along_track_m": 8181.8
+    },
+    {
+      "latitude": 37.74915692799451,
+      "longitude": -119.5961455646844,
+      "terrain_elev_m": 2054.5,
+      "along_track_m": 9818.2
+    },
+    {
+      "latitude": 37.73402995512604,
+      "longitude": -119.6052847711392,
+      "terrain_elev_m": 1923.6,
+      "along_track_m": 11454.5
+    },
+    {
+      "latitude": 37.72280650188671,
+      "longitude": -119.6205810892771,
+      "terrain_elev_m": 1792.7,
+      "along_track_m": 13090.9
+    },
+    {
+      "latitude": 37.72133722079445,
+      "longitude": -119.6429421869268,
+      "terrain_elev_m": 1661.8,
+      "along_track_m": 14727.3
+    },
+    {
+      "latitude": 37.72016762929154,
+      "longitude": -119.6625943080903,
+      "terrain_elev_m": 1530.9,
+      "along_track_m": 16363.6
+    },
+    {
+      "latitude": 37.71776018587034,
+      "longitude": -119.6805627613849,
+      "terrain_elev_m": 1400.0,
+      "along_track_m": 18000.0
+    }
+  ],
+  "source": "synthetic_fixture",
+  "min_clearance_m": 10.0
+}

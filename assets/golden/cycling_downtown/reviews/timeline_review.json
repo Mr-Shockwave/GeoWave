@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "id": "golden-cycling-timeline-review-v1",
+    "project_id": "golden-cycling_downtown",
+    "kind": "timeline_review",
+    "parent_version": null,
+    "created_by": "geowave.prompt2",
+    "created_at": "2026-07-12T00:00:00Z",
+    "version": "v1",
+    "status": "created",
+    "confidence": 0.7,
+    "review_score": 80.55,
+    "dependencies": ["golden-cycling-camera-v1"],
+    "scenario_id": "cycling_downtown",
+    "mode": "demo",
+    "extra": {}
+  },
+  "scores": {
+    "target_visibility": 82,
+    "camera_motion": 78,
+    "composition": 80,
+    "cinematic_language": 84,
+    "story_continuity": 81,
+    "technical_quality": 79
+  },
+  "overall_score": 80.55,
+  "problems": [
+    "Approximate route may drift from true Presidio roads",
+    "Orbit swings need verify against tree occlusion"
+  ],
+  "suggestions": [
+    "Replace polyline with H Company live KMZ when available",
+    "Keep top-down shot AGL above canopy using DEM when live"
+  ],
+  "retry_recommended": false,
+  "gate_mode": "demo_present"
+}

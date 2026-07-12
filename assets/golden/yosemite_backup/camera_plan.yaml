@@ -1,0 +1,80 @@
+meta:
+  id: golden-yosemite-camera-v1
+  project_id: golden-yosemite_backup
+  kind: camera_plan
+  parent_version: null
+  created_by: geowave.prompt2
+  created_at: "2026-07-12T00:00:00Z"
+  version: v1
+  status: created
+  confidence: 0.72
+  review_score: null
+  dependencies:
+    - golden-yosemite-route-v1
+  scenario_id: yosemite_backup
+  mode: demo
+  extra:
+    style_primary: f1_drone
+    style_secondary: first_person
+    total_target_s: 30
+shots:
+  - shot_id: yos_01_ridge_reveal
+    movement: zoom
+    duration_s: 5.0
+    target: clouds_rest_ridge
+    altitude_m: 3200
+    heading_deg: 260
+    pitch_deg: -25
+    roll_deg: 0
+    transition: ease_in
+    expected_goal: Establish ridge; gentle zoom toward trail start
+    review_target: horizon stable, subject readable
+  - shot_id: yos_02_chase_rear
+    movement: follow_trail
+    duration_s: 7.0
+    target: wingsuit_along_trail
+    altitude_m: 2900
+    heading_deg: null
+    pitch_deg: -20
+    roll_deg: 0
+    transition: ease_in_out
+    expected_goal: F1 drone rear chase; target locked to path
+    review_target: continuous follow, no terrain skim
+  - shot_id: yos_03_swing_front_cw
+    movement: orbit
+    duration_s: 6.0
+    target: wingsuit_along_trail
+    altitude_m: 3000
+    heading_deg: null
+    pitch_deg: -28
+    roll_deg: 0
+    transition: ease_in_out
+    expected_goal: Clockwise back-to-front while descending toward valley
+    review_target: smooth bearing change
+  - shot_id: yos_04_top_front_to_back
+    movement: follow_trail
+    duration_s: 6.0
+    target: wingsuit_along_trail
+    altitude_m: 3400
+    heading_deg: null
+    pitch_deg: -60
+    roll_deg: 0
+    transition: ease_in_out
+    expected_goal: High top pass front-to-back; valley geometry visible
+    review_target: clearance over cliffs
+  - shot_id: yos_05_ccw_tunnel_view
+    movement: orbit
+    duration_s: 6.0
+    target: tunnel_view_approach
+    altitude_m: 2800
+    heading_deg: null
+    pitch_deg: -30
+    roll_deg: 0
+    transition: ease_out
+    expected_goal: Counterclockwise settle into Tunnel View / valley entrance reveal
+    review_target: iconic valley framing
+total_duration_s: 30
+notes: |
+  Compresses long KMZ tour into a 30s cinematic cut.
+  Styles: F1 drone primary; first-person referenced only.
+  Altitudes are planning intents — constraint engine + elevation fixture must validate before Studio apply.
