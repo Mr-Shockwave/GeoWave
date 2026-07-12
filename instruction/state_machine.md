@@ -1,242 +1,341 @@
-# Repository Structure
+# Orchestrator State Machine
 
 Version: Phase 1
 
 ---
 
-```
-geostory-agent/
-
-docs/
-
-schemas/
-
-prompts/
-
-frontend/
-
-backend/
-
-agents/
-
-orchestrator/
-
-tools/
-
-memory/
-
-guidelines/
-
-project/
-
-tests/
-
-scripts/
-
-assets/
-```
-
----
-
-# docs/
-
-Architecture.
-
-Never contains executable code.
-
----
-
-# schemas/
-
-Project-wide schemas.
-
-Examples
-
-camera_plan.yaml
-
-review.schema.yaml
-
-memory.schema.yaml
-
-project.schema.yaml
-
-route.schema.yaml
-
----
-
-# prompts/
-
-LLM prompts.
-
-One folder per agent.
-
-Never mixed with documentation.
-
----
-
-# agents/
-
-One directory per agent.
-
-Example
+Every project follows the same deterministic state machine.
 
 ```
-agents/
+Created
 
-planner/
+↓
 
-research/
+Research
 
-route/
+↓
 
-camera/
+Research Review
 
-desktop/
+↓
 
-timeline_review/
+Route Planning
 
-video_review/
+↓
 
-memory/
+Route Review
 
-guideline/
-```
+↓
 
----
+Camera Planning
 
-# tools/
+↓
 
-Wrappers around external software.
+Camera Review
 
-Examples
+↓
 
-Google Search
+Desktop Execution
 
-Google Maps
+↓
 
-Google Earth Studio
+Timeline Review
 
-Earth Pro
+↓
 
-Filesystem
+Iteration
+
+↓
+
+Timeline Approved
+
+↓
 
 Render
 
-KMZ parser
+↓
 
-Video parser
+Video Review
 
----
+↓
 
-# orchestrator/
-
-Contains
-
-State machine
-
-Workflow engine
-
-Retry manager
-
-Validation manager
-
-Artifact dispatcher
-
----
-
-# project/
-
-Every user request creates one project.
-
-Example
-
-```
-project/
-
-2026-07-11-hurricane-milton/
-
-inputs/
-
-artifacts/
-
-logs/
-
-renders/
-
-reviews/
-
-memory/
+Completed
 ```
 
 ---
 
-# Artifacts
+# State Definitions
 
-```
-research/
+## Created
 
-routes/
+Receive user request.
 
-camera/
+Create project folder.
 
-earthstudio/
-
-timeline_review/
-
-video_review/
-
-render/
-
-```
-
-Everything is versioned.
-
-Never overwrite.
+Initialize artifacts.
 
 ---
 
-# Memory
+## Research
 
-Contains
+Determine
+
+Locations
+
+Coordinates
+
+References
+
+Trail
+
+Supporting material
+
+Output
+
+research.md
+
+---
+
+## Research Review
+
+Verify
+
+Location correctness
+
+Coordinate confidence
+
+Missing references
+
+---
+
+## Route Planning
+
+Generate
+
+Route
+
+KMZ
+
+Camera targets
+
+Output
+
+route.kmz
+
+route.json
+
+---
+
+## Route Review
+
+Validate
+
+Path
+
+Continuity
+
+Distance
+
+Camera feasibility
+
+---
+
+## Camera Planning
+
+Generate
+
+camera_plan.yaml
+
+Movement sequence
+
+Timing
+
+Transitions
+
+Orbit
+
+Zoom
+
+Follow Trail
+
+---
+
+## Camera Review
+
+Evaluate
+
+Movement diversity
+
+Target framing
+
+Motion continuity
+
+Expected smoothness
+
+---
+
+## Desktop Execution
+
+H Company executes
+
+Google Earth Studio
+
+Imports
+
+Keyframes
+
+Animation
+
+Timeline
+
+---
+
+## Timeline Review
+
+Evaluate
+
+Heading
+
+Pitch
+
+Altitude
+
+Target
+
+Speed
+
+Ease
+
+Frame continuity
+
+Review Score
+
+---
+
+## Iteration
+
+If score below threshold
+
+↓
+
+Modify camera plan
+
+↓
+
+Repeat execution
+
+---
+
+## Timeline Approved
+
+Proceed to rendering.
+
+---
+
+## Render
+
+Produce final video.
+
+Only in Auto Approval mode.
+
+Manual mode exports project only.
+
+---
+
+## Video Review
+
+Evaluate
+
+Render quality
+
+Frame stability
+
+Visual correctness
+
+Final score
+
+---
+
+## Completed
+
+Update
 
 Project Memory
 
 User Memory
 
-Global Memory
+Guidelines
+
+Logs
 
 ---
 
-# Guidelines
+# Failure State
 
-Contains
+Any state may transition to
 
-Universal Guidelines
+FAILED
 
-User Preferences
+Reasons
 
-Scoring Rubrics
+Exceeded retries
 
-Safety Rules
+Tool failure
 
----
+Missing resource
 
-# Tests
+Validation rejected
 
-Benchmark projects.
-
-Regression suite.
-
-Golden outputs.
+Human cancellation
 
 ---
 
-# Assets
+# Pause State
 
-Reference videos.
+Any manual review pauses execution.
 
-Reference images.
+Resume continues from current state.
 
-Example KMZ.
+---
 
-Example projects.
+# Auto Approval
+
+Default
+
+```
+Review Score
+
+↓
+
+Threshold Met
+
+↓
+
+Continue
+
+Else
+
+↓
+
+Retry
+
+Else
+
+↓
+
+Human Review
+```
+
+---
+
+# Maximum Retry
+
+Default
+
+3
+
+Future
+
+Adaptive retry count
+
+Based on confidence.
