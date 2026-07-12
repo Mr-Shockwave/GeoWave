@@ -96,6 +96,41 @@ def compile_cmd(
     print(f"  studio_ops: {ops_path}")
 
 
+@app.command("execute")
+def execute_cmd(
+    project: Path = typer.Argument(..., help="Path to project directory"),
+    mode: str = typer.Option(
+        "demo",
+        "--mode",
+        help="demo = My Maps/KMZ import+play+save; lab = apply compiled keyframes",
+    ),
+    live_desktop: bool = typer.Option(
+        False,
+        "--live-desktop",
+        help="Force real HoloDesktop (ignores DRY_RUN=1). Requires `holo` on PATH + login.",
+    ),
+) -> None:
+    """Run H Company HoloDesktop CLI against Google Earth Studio (warm session)."""
+    from geowave.agents.desktop import run_execute
+
+    if mode not in {"demo", "lab"}:
+        raise typer.BadParameter("mode must be demo or lab")
+
+    result = run_execute(
+        project,
+        execute_mode=mode,
+        force_dry_run=False if live_desktop else None,
+    )
+    status = "DRY_RUN/MOCK" if result.dry_run else "LIVE_HOLO"
+    print(f"[green]Execute complete[/green] ({status}) mode={result.mode}")
+    print(f"  holo_on_path: {result.holo_found}")
+    print(f"  esp:          {result.esp_path}")
+    print(f"  task:         {result.task_path}")
+    print(f"  trace:        {result.trace_path}")
+    if result.dry_run and live_desktop and not result.holo_found:
+        print("[yellow]holo not found on PATH — install HoloDesktop CLI and re-run[/yellow]")
+
+
 @app.command("version")
 def version_cmd() -> None:
     from geowave import __version__

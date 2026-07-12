@@ -38,9 +38,10 @@ Return ONLY valid JSON for a camera plan with this shape:
 }
 Rules:
 - Total duration_s of shots MUST equal the required total exactly.
-- Trail style: F1 race drone — target moves with trail; camera relative bearing
+- If scenario is cycling_downtown: F1 race drone — target on trail; camera relative bearing
   cycles back→front clockwise, high front→back, then counterclockwise if time remains.
-- First-person is referenced only unless total time allows a short insert.
+- If scenario is yosemite_backup: FIRST-PERSON / POV only — camera on the path looking forward.
+  No orbit chase around the subject.
 - Prefer 3-6 shots.
 """
 
@@ -49,15 +50,6 @@ def _template_plan(
     config: ProjectConfig,
     duration: float,
 ) -> CameraPlan:
-    meta = ArtifactMeta(
-        id=str(uuid4()),
-        project_id=config.project_id,
-        kind=ArtifactKind.CAMERA_PLAN,
-        created_by="camera_planner",
-        scenario_id=config.scenario_id,
-        mode=config.mode,
-        extra={"style_primary": "f1_drone", "source": "template"},
-    )
     if duration <= 15:
         shots = [
             Shot(
@@ -102,64 +94,69 @@ def _template_plan(
             ),
         ]
     else:
-        # 30s template
+        # 30s Yosemite-style FIRST-PERSON template
         shots = [
             Shot(
                 shot_id="t1",
-                movement=Movement.ZOOM,
-                duration_s=5,
-                target="start",
-                altitude_m=3200,
-                pitch_deg=-25,
-                expected_goal="reveal",
-                review_target="establish",
+                movement=Movement.FOLLOW_TRAIL,
+                duration_s=6,
+                target="along_trail_pov",
+                altitude_m=2850,
+                pitch_deg=-12,
+                expected_goal="FPV launch",
+                review_target="forward view",
             ),
             Shot(
                 shot_id="t2",
                 movement=Movement.FOLLOW_TRAIL,
-                duration_s=7,
-                target="along_trail",
-                altitude_m=2900,
-                pitch_deg=-20,
-                expected_goal="rear chase",
-                review_target="follow",
+                duration_s=8,
+                target="along_trail_pov",
+                altitude_m=2500,
+                pitch_deg=-14,
+                expected_goal="FPV descent",
+                review_target="path ahead",
             ),
             Shot(
                 shot_id="t3",
-                movement=Movement.ORBIT,
-                duration_s=6,
-                target="along_trail",
-                altitude_m=3000,
-                pitch_deg=-28,
-                expected_goal="CW front",
-                review_target="bearing",
+                movement=Movement.FOLLOW_TRAIL,
+                duration_s=8,
+                target="along_trail_pov",
+                altitude_m=2000,
+                pitch_deg=-16,
+                expected_goal="FPV valley push",
+                review_target="clearance",
             ),
             Shot(
                 shot_id="t4",
                 movement=Movement.FOLLOW_TRAIL,
-                duration_s=6,
-                target="along_trail",
-                altitude_m=3400,
-                pitch_deg=-60,
-                expected_goal="top reverse",
-                review_target="valley",
-            ),
-            Shot(
-                shot_id="t5",
-                movement=Movement.ORBIT,
-                duration_s=6,
-                target="finish",
-                altitude_m=2800,
-                pitch_deg=-30,
-                expected_goal="CCW settle",
-                review_target="iconic end",
+                duration_s=8,
+                target="tunnel_view_pov",
+                altitude_m=1600,
+                pitch_deg=-10,
+                expected_goal="FPV arrival",
+                review_target="valley ahead",
             ),
         ]
+    notes = (
+        "F1 drone template; ESP duration locked"
+        if duration <= 15
+        else "First-person POV template; ESP duration locked"
+    )
+    extra_style = "f1_drone" if duration <= 15 else "first_person"
+    meta = ArtifactMeta(
+        id=str(uuid4()),
+        project_id=config.project_id,
+        kind=ArtifactKind.CAMERA_PLAN,
+        created_by="camera_planner",
+        scenario_id=config.scenario_id,
+        mode=config.mode,
+        extra={"style_primary": extra_style, "source": "template"},
+    )
     return CameraPlan(
         meta=meta,
         shots=shots,
         total_duration_s=duration,
-        notes="F1 drone template; ESP duration locked",
+        notes=notes,
     )
 
 

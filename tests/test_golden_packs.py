@@ -26,7 +26,8 @@ def test_load_yosemite_backup_pack() -> None:
     assert pack.route is not None
     assert len(pack.route.points) == 24
     assert pack.camera_plan.total_duration_s == 30
-    assert len(pack.camera_plan.shots) == 5
+    assert len(pack.camera_plan.shots) == 4
+    assert pack.camera_plan.meta.extra.get("style_primary") == "first_person"
     assert pack.elevation.source == "synthetic_fixture"
     assert 75 <= pack.timeline_review.overall_score <= 85
     # KMZ is local/gitignored but should exist on this machine after user drop-in

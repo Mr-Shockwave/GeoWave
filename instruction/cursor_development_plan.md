@@ -84,13 +84,17 @@ Prompt 5 — ~2.5h
 
 Desktop Operator
 
-H Company Computer Use
+HoloDesktop CLI (https://hub.hcompany.ai/holo-desktop-cli)
 
 Warm-session runbook
 
-Required: KMZ import, open/play, save
+Required Demo: cycling My Maps draw→KMZ + Studio import/play/save (overwrite ESP)
 
-Lab attempt: apply keyframes.json
+Yosemite: prepared KMZ + first-person Studio path
+
+Lab: apply compiled keyframes (basic; full reliability = later stage)
+
+Keyframe first-person algorithm + tests included here
 
 Do not block Demo Done on full keyframe CU
 

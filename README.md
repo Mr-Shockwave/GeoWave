@@ -47,7 +47,9 @@ If both fail, golden `elevation_profile.json` is used.
 Copy `.env.example` → `.env`.
 
 - **Prompt 3 live:** `OPENAI_API_KEY` (until H Company native LLM URL is set)
-- **Not required for Prompt 3:** Google Maps / Search (prefer H Company browser later), H Company desktop, NemoClaw
+- **Prompt 5 desktop:** install [HoloDesktop CLI](https://hub.hcompany.ai/holo-desktop-cli), `holo login`, see `scripts/holo_warm_session_runbook.md`
+- **Not required for Decision agents:** Google Maps / Search keys (Holo/My Maps in browser)
+- NemoClaw — Prompt 6
 
 ## Layout
 

@@ -142,6 +142,9 @@ def compile_keyframes(
     dense_interval = settings.keyframe_dense_interval_s
 
     total = camera_plan.total_duration_s or sum(s.duration_s for s in camera_plan.shots)
+    style = str(camera_plan.meta.extra.get("style_primary") or "f1_drone").lower()
+    first_person = style in {"first_person", "fpv", "pov"} or scenario_id == ScenarioId.YOSEMITE_BACKUP
+
     samples: list[KeyframeSample] = []
     t_cursor = 0.0
     altitude_inferred = False
@@ -154,26 +157,33 @@ def compile_keyframes(
             path_t = 0.0 if total <= 0 else global_t / total
             target = _route_point_at(route.points, path_t)
             path_heading = _path_heading_deg(route.points, path_t)
-            rel = _relative_bearing_for_shot(shot, shot_index, local_t)
-            cam_bearing = (path_heading + rel) % 360.0
-            rng = _horizontal_range_m(shot, shot_index)
-            cam_lat, cam_lon = _offset_latlon(
-                target.latitude, target.longitude, cam_bearing, rng
-            )
+
+            if first_person:
+                # On-path POV looking forward along the trail.
+                cam_lat, cam_lon = target.latitude, target.longitude
+                heading = path_heading
+                rng = 0.0
+                rel = 0.0
+            else:
+                rel = _relative_bearing_for_shot(shot, shot_index, local_t)
+                cam_bearing = (path_heading + rel) % 360.0
+                rng = _horizontal_range_m(shot, shot_index)
+                cam_lat, cam_lon = _offset_latlon(
+                    target.latitude, target.longitude, cam_bearing, rng
+                )
+                heading = path_heading if abs(rel) < 90 or rel > 270 else (path_heading + 180) % 360
 
             terrain = terrain_at(elevation, cam_lat, cam_lon)
             if shot.altitude_m is not None:
                 alt = shot.altitude_m
             else:
-                alt = terrain + min_clearance + 40.0
+                # FPV: eye/craft height above terrain; drone: higher default standoff
+                standoff = 8.0 if first_person else 40.0
+                alt = terrain + min_clearance + standoff
                 altitude_inferred = True
 
-            tilt = shot.pitch_deg if shot.pitch_deg is not None else -25.0
-            # Studio tilt often 0–90 from vertical; keep signed pitch as tilt_deg for now
+            tilt = shot.pitch_deg if shot.pitch_deg is not None else (-12.0 if first_person else -25.0)
             tilt_studio = abs(tilt) if tilt < 0 else tilt
-
-            # Look toward target
-            heading = path_heading if abs(rel) < 90 or rel > 270 else (path_heading + 180) % 360
 
             samples.append(
                 KeyframeSample(
@@ -208,6 +218,7 @@ def compile_keyframes(
         extra={
             "density": density.value,
             "dense_interval_s": dense_interval,
+            "style_primary": "first_person" if first_person else "f1_drone",
             "note": "Phase 1a sparse default; set KEYFRAME_DENSITY=dense for denser path samples",
         },
     )
