@@ -11,6 +11,7 @@ from geowave.models.common import ArtifactKind, ScenarioId
 from geowave.models.desktop import ExecutionTrace
 from geowave.models.keyframes import KeyframesArtifact
 from geowave.models.project import ProjectConfig
+from geowave.ports import ValidationDecision, ValidationRequest, ValidationResult
 from geowave.ports.mock_executor import MockExecutor
 from geowave.tools_hcompany.holo_adapter import HoloDesktopExecutor, holo_available
 from geowave.tools_hcompany.tasks import (
@@ -19,6 +20,7 @@ from geowave.tools_hcompany.tasks import (
     demo_task_yosemite_import,
     lab_task_apply_keyframes,
 )
+from geowave.validation import build_validation_port
 
 
 @dataclass
@@ -29,9 +31,12 @@ class ExecuteResult:
     holo_found: bool
     task: str
     esp_path: Path
-    trace_path: Path
+    trace_path: Path | None
     task_path: Path
-    trace: ExecutionTrace
+    validation_path: Path
+    validation: ValidationResult
+    trace: ExecutionTrace | None
+    blocked: bool
 
 
 def resolve_esp_path(scenario: ScenarioId, assets_root: Path) -> Path:
@@ -53,6 +58,7 @@ def run_execute(
     execute_mode: str = "demo",
     settings: Settings | None = None,
     force_dry_run: bool | None = None,
+    skip_validation: bool = False,
 ) -> ExecuteResult:
     settings = settings or get_settings()
     store = ArtifactStore(project_dir)
@@ -87,6 +93,7 @@ def run_execute(
                 args={"count": min(12, len(keyframes.samples))},
             ),
         ]
+        action = "execute_lab"
     elif config.scenario_id == ScenarioId.YOSEMITE_BACKUP:
         kmz = resolve_kmz_path(config.scenario_id, assets)
         if kmz is None:
@@ -96,8 +103,54 @@ def run_execute(
         task = demo_task_yosemite_import(
             esp_path=esp_path, kmz_path=kmz, duration_s=duration
         )
+        action = "execute_demo"
     else:
         task = demo_task_cycling_my_maps(esp_path=esp_path, duration_s=duration)
+        action = "execute_demo"
+
+    if skip_validation:
+        validation = ValidationResult(
+            decision=ValidationDecision.APPROVE,
+            adapter="skipped",
+            message="validation skipped",
+        )
+    else:
+        gate = build_validation_port(settings)
+        validation = gate.evaluate(
+            ValidationRequest(
+                action=action,
+                reason=f"geowave execute --mode {execute_mode}",
+                irreversible=True,
+                metadata={
+                    "scenario": config.scenario_id.value,
+                    "esp": str(esp_path),
+                    "dry_run": dry,
+                },
+            )
+        )
+
+    validation_path = project_dir / "logs" / "last_validation.json"
+    validation_path.parent.mkdir(parents=True, exist_ok=True)
+    validation_path.write_text(validation.model_dump_json(indent=2) + "\n", encoding="utf-8")
+
+    task_path = project_dir / "logs" / "last_holo_task.txt"
+    task_path.write_text(task + "\n", encoding="utf-8")
+
+    if validation.decision != ValidationDecision.APPROVE:
+        return ExecuteResult(
+            project_dir=project_dir,
+            mode=execute_mode,
+            dry_run=True,
+            holo_found=found,
+            task=task,
+            esp_path=esp_path,
+            trace_path=None,
+            task_path=task_path,
+            validation_path=validation_path,
+            validation=validation,
+            trace=None,
+            blocked=True,
+        )
 
     if dry or not found:
         trace = MockExecutor().execute(
@@ -113,10 +166,15 @@ def run_execute(
             "holo_found": found,
             "execute_mode": execute_mode,
             "esp": str(esp_path),
+            "validation": validation.model_dump(mode="json"),
             "note": "dry_run or holo not on PATH — no desktop control",
         }
     else:
-        holo = HoloDesktopExecutor(max_steps=100, max_time_s=900, runs_dir=project_dir / "logs" / "holo_runs")
+        holo = HoloDesktopExecutor(
+            max_steps=100,
+            max_time_s=900,
+            runs_dir=project_dir / "logs" / "holo_runs",
+        )
         trace = holo.execute(
             ops,
             dry_run=False,
@@ -129,11 +187,8 @@ def run_execute(
             **trace.meta.extra,
             "execute_mode": execute_mode,
             "esp": str(esp_path),
+            "validation": validation.model_dump(mode="json"),
         }
-
-    task_path = project_dir / "logs" / "last_holo_task.txt"
-    task_path.parent.mkdir(parents=True, exist_ok=True)
-    task_path.write_text(task + "\n", encoding="utf-8")
 
     trace_path = store.write_model(ArtifactKind.EXECUTION_TRACE, "execution_trace", trace)
     return ExecuteResult(
@@ -145,5 +200,8 @@ def run_execute(
         esp_path=esp_path,
         trace_path=trace_path,
         task_path=task_path,
+        validation_path=validation_path,
+        validation=validation,
         trace=trace,
+        blocked=False,
     )

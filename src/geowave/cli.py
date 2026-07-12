@@ -96,6 +96,29 @@ def compile_cmd(
     print(f"  studio_ops: {ops_path}")
 
 
+@app.command("validate")
+def validate_cmd(
+    action: str = typer.Argument(..., help="Action id, e.g. execute_demo / delete_project"),
+    reason: str = typer.Option("", help="Optional reason"),
+) -> None:
+    """Demonstrate NemoClaw-shaped ValidationPort (approve / reject / escalate)."""
+    from geowave.ports import ValidationRequest
+    from geowave.validation import build_validation_port
+
+    result = build_validation_port().evaluate(
+        ValidationRequest(action=action, reason=reason, irreversible=True)
+    )
+    color = {
+        "approve": "green",
+        "reject": "red",
+        "escalate": "yellow",
+    }.get(result.decision.value, "white")
+    print(f"[{color}]VALIDATION {result.decision.value.upper()}[/{color}]")
+    print(f"  adapter:  {result.adapter}")
+    print(f"  fallback: {result.fallback_used}")
+    print(f"  message:  {result.message}")
+
+
 @app.command("execute")
 def execute_cmd(
     project: Path = typer.Argument(..., help="Path to project directory"),
@@ -110,7 +133,7 @@ def execute_cmd(
         help="Force real HoloDesktop (ignores DRY_RUN=1). Requires `holo` on PATH + login.",
     ),
 ) -> None:
-    """Run H Company HoloDesktop CLI against Google Earth Studio (warm session)."""
+    """Validate (NemoClaw-shaped) then run HoloDesktop against Earth Studio."""
     from geowave.agents.desktop import run_execute
 
     if mode not in {"demo", "lab"}:
@@ -121,6 +144,16 @@ def execute_cmd(
         execute_mode=mode,
         force_dry_run=False if live_desktop else None,
     )
+    v = result.validation
+    vcolor = {"approve": "green", "reject": "red", "escalate": "yellow"}.get(
+        v.decision.value, "white"
+    )
+    print(f"[{vcolor}]VALIDATION {v.decision.value.upper()}[/{vcolor}] — {v.message}")
+    print(f"  validation log: {result.validation_path}")
+    if result.blocked:
+        print("[red]Execute blocked by validation[/red]")
+        raise typer.Exit(code=2)
+
     status = "DRY_RUN/MOCK" if result.dry_run else "LIVE_HOLO"
     print(f"[green]Execute complete[/green] ({status}) mode={result.mode}")
     print(f"  holo_on_path: {result.holo_found}")

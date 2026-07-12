@@ -1,1 +1,1 @@
-"""NemoClaw client wiring — Prompt 6. Port stub lives in geowave.ports.nemoclaw."""
+"""NemoClaw adapter package — implementation in geowave.ports.nemoclaw + geowave.validation."""

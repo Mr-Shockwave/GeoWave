@@ -41,6 +41,9 @@ def test_cycling_demo_task_mentions_my_maps() -> None:
     assert "My Maps" in task
     assert "Arguello" in task
     assert str(esp.resolve()) in task or "Cycling downtown.esp" in task
+    assert "CYCLING" in task or "cycling" in task
+    assert "Never change the start or finish" in task
+    assert "SEARCH BAR" in task
 
 
 def test_execute_demo_dry_run(tmp_path: Path) -> None:
@@ -52,9 +55,12 @@ def test_execute_demo_dry_run(tmp_path: Path) -> None:
     # plan fixture artifacts not strictly required for demo task text, but execute needs config only
     result = run_execute(project_dir, execute_mode="demo", force_dry_run=True)
     assert result.dry_run is True
+    assert result.blocked is False
+    assert result.validation.decision.value == "approve"
     assert result.task_path.exists()
+    assert result.validation_path.exists()
     assert "My Maps" in result.task_path.read_text(encoding="utf-8")
-    assert result.trace_path.exists()
+    assert result.trace_path is not None and result.trace_path.exists()
 
 
 def test_holo_availability_is_bool() -> None:

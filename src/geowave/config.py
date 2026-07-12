@@ -65,6 +65,10 @@ class Settings(BaseSettings):
 
     nemoclaw_endpoint: str | None = None
     nemoclaw_api_key: str | None = None
+    # Docker-free demo: policy file + optional NVIDIA Build inference
+    nemoclaw_use_inference: bool = True
+    nvidia_api_key: str | None = None  # build.nvidia.com / integrate.api.nvidia.com
+    nvidia_model: str = "meta/llama-3.1-8b-instruct"
 
     repo_root: Path = Field(default_factory=lambda: Path.cwd())
 

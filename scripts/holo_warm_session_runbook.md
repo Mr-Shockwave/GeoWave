@@ -36,10 +36,10 @@ uv run geowave execute project\2026-07-12-cycling-downtown --mode demo --live-de
 ```
 
 What Demo does for **cycling**:
-1. Holo uses **Google My Maps** to draw Presidio Picnic Lookout → Arguello & Geary
+1. Holo uses **Google My Maps** to draw a **cycling** (not car) path Presidio Picnic Lookout → Arguello & Geary (fixed endpoints)
 2. Export KMZ
 3. Open/overwrite `assets\golden\cycling_downtown\Cycling downtown.esp`
-4. Import KMZ, play/scrub, save ESP
+4. Import KMZ (use import-dialog search bar if file not visible), play/scrub, save ESP
 
 Lab (keyframes — may be flaky):
 

@@ -48,8 +48,8 @@ Copy `.env.example` → `.env`.
 
 - **Prompt 3 live:** `OPENAI_API_KEY` (until H Company native LLM URL is set)
 - **Prompt 5 desktop:** install [HoloDesktop CLI](https://hub.hcompany.ai/holo-desktop-cli), `holo login`, see `scripts/holo_warm_session_runbook.md`
+- **Prompt 6 validation:** Docker-free NemoClaw-shaped gate — `scripts/nemoclaw_docker_free.md`. Optional free `NVIDIA_API_KEY` from build.nvidia.com
 - **Not required for Decision agents:** Google Maps / Search keys (Holo/My Maps in browser)
-- NemoClaw — Prompt 6
 
 ## Layout
 

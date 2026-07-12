@@ -19,22 +19,29 @@ def demo_task_cycling_my_maps(
     return f"""
 GeoWave Demo — Cycling downtown (warm session preferred).
 
-Goal: Produce / refresh an Earth Studio project for a downhill bike route and leave it playable.
+Goal: Produce / refresh an Earth Studio project for a downhill CYCLING route and leave it playable.
 
 1) Open Chrome (or Edge) and go to Google My Maps (mymaps.google.com). Sign in if needed.
 2) Create or open a map named "GeoWave Cycling downtown".
-3) Draw a driving/biking path from Picnic Lookout / Immigrant Point area in the Presidio
-   (San Francisco) to Arguello Blvd & Geary Blvd. Follow real roads downhill when possible.
+3) Draw a CYCLING / bike path (not car/vehicle driving directions) from Picnic Lookout /
+   Immigrant Point area in the Presidio (San Francisco) to Arguello Blvd & Geary Blvd.
+   Prefer bike lanes, multi-use paths, and quiet roads downhill when possible.
+   CRITICAL: Keep BOTH endpoints fixed. Never change the start or finish to a different
+   place if routing fails — retry with a different cycling path between the SAME two points,
+   or draw the line manually along real streets. Wrong destinations break the trail.
 4) Export / download the layer as KMZ (or KML) to the Desktop or Downloads folder.
-   Remember the exact file path.
+   Remember the exact file name and path.
 5) Open Google Earth Studio (browser app) — it may already be open. Focus it.
 6) Open this existing project file (overwrite / save into it): {esp}
 7) Set timeline duration to about {duration_s} seconds if editable.
 8) Import the KMZ/KML you exported into the Earth Studio project.
+   If you cannot find the file by scrolling the import file explorer, use the SEARCH BAR
+   at the bottom of the import page file explorer and type the file name. Do not stall
+   waiting for the file to appear visually.
 9) Scrub or press Play so motion is visible along the path.
 10) Save the project, overwriting {esp}.
 
-Do not invent unrelated locations. Prefer real Presidio → Richmond roads.
+Do not invent unrelated locations. Prefer real Presidio → Richmond cycling-friendly roads.
 If a dialog blocks you, dismiss or confirm the safe default and continue.
 """.strip()
 
