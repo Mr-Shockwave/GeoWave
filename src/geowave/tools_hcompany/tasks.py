@@ -21,7 +21,8 @@ GeoWave Demo — Cycling downtown (warm session preferred).
 
 Goal: Produce / refresh an Earth Studio project for a downhill CYCLING route and leave it playable.
 
-1) Open Chrome (or Edge) and go to Google My Maps (mymaps.google.com). Sign in if needed.
+1) Open Microsoft Edge (NOT Google Chrome) and go to Google My Maps (mymaps.google.com).
+   Sign in if needed. Do all My Maps research / draw / export steps in Edge only.
 2) Create or open a map named "GeoWave Cycling downtown".
 3) Draw a CYCLING / bike path (not car/vehicle driving directions) from Picnic Lookout /
    Immigrant Point area in the Presidio (San Francisco) to Arguello Blvd & Geary Blvd.

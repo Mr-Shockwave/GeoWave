@@ -20,7 +20,7 @@
    holo doctor
    ```
 3. Open **Google Earth Studio** in the browser and sign in.
-4. Optional: open Chrome for **Google My Maps** (cycling Demo draws the path here).
+4. Optional: open **Microsoft Edge** for **Google My Maps** (cycling Demo draws the path here — not Chrome).
 5. Keep Studio on the **primary display**.
 
 ## Create / refresh Cycling downtown video path
@@ -36,7 +36,7 @@ uv run geowave execute project\2026-07-12-cycling-downtown --mode demo --live-de
 ```
 
 What Demo does for **cycling**:
-1. Holo uses **Google My Maps** to draw a **cycling** (not car) path Presidio Picnic Lookout → Arguello & Geary (fixed endpoints)
+1. Holo uses **Microsoft Edge** + **Google My Maps** to draw a **cycling** (not car) path Presidio Picnic Lookout → Arguello & Geary (fixed endpoints)
 2. Export KMZ
 3. Open/overwrite `assets\golden\cycling_downtown\Cycling downtown.esp`
 4. Import KMZ (use import-dialog search bar if file not visible), play/scrub, save ESP

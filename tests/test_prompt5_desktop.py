@@ -44,6 +44,8 @@ def test_cycling_demo_task_mentions_my_maps() -> None:
     assert "CYCLING" in task or "cycling" in task
     assert "Never change the start or finish" in task
     assert "SEARCH BAR" in task
+    assert "Microsoft Edge" in task
+    assert "NOT Google Chrome" in task or "not Chrome" in task.lower()
 
 
 def test_execute_demo_dry_run(tmp_path: Path) -> None:
