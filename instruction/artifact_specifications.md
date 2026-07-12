@@ -1,6 +1,6 @@
 # Artifact Specifications
 
-Version: Phase 1
+Version: Phase 1 Demo-Safe
 
 ---
 
@@ -47,6 +47,8 @@ Consumed
 
 Archived
 
+Demo mode may load golden artifacts directly into Consumed-ready state for speed.
+
 ---
 
 # Standard Metadata
@@ -72,6 +74,10 @@ confidence
 review_score
 
 dependencies
+
+scenario_id
+
+mode
 
 ---
 
@@ -123,13 +129,15 @@ Distance
 
 Heading
 
-Elevation
+Elevation (optional; may be null)
 
 Estimated animation duration
 
 Imported source
 
 Confidence
+
+Yosemite backup may ship elevation-null KMZ.
 
 ---
 
@@ -163,7 +171,35 @@ Expected result
 
 ---
 
-## 4 Earth Studio Project
+## 4 Keyframes
+
+keyframes.json
+
+Contains
+
+Sampled camera samples over time
+
+Altitude (inferred if needed)
+
+Heading
+
+Pitch
+
+Roll
+
+Target
+
+Easing targets
+
+Compiler version
+
+Source camera_plan version
+
+Source route version
+
+---
+
+## 5 Earth Studio Project
 
 Contains
 
@@ -177,9 +213,11 @@ Import log
 
 Execution log
 
+CU mode used (demo_import_play / lab_apply_keyframes)
+
 ---
 
-## 5 Timeline Review
+## 6 Timeline Review
 
 timeline_review.json
 
@@ -195,9 +233,11 @@ Improvement suggestions
 
 Retry recommendation
 
+gate_mode (demo_present / lab_soft / lab_hard_future)
+
 ---
 
-## 6 Video Review
+## 7 Video Review
 
 video_review.json
 
@@ -213,9 +253,11 @@ Smoothness
 
 Overall quality
 
+source (live_render / golden_mp4)
+
 ---
 
-## 7 Render
+## 8 Render
 
 Rendered MP4
 
@@ -225,13 +267,35 @@ Thumbnail
 
 Metadata
 
+Golden MP4 path allowed as Demo present artifact
+
 ---
 
-## 8 Project Log
+## 9 Project Log
 
 Every action executed.
 
+Every NemoClaw decision.
+
+Every CU action attempted.
+
 Never deleted.
+
+---
+
+## 10 Product Brief (optional Phase 1)
+
+brief_pack.zip or folder
+
+Contains
+
+research.md
+
+route.kmz
+
+camera_plan.yaml
+
+README for human Earth Studio operators
 
 ---
 
@@ -251,6 +315,16 @@ research
 
 route
 
+keyframes
+
+depends on
+
+camera_plan
+
++
+
+route
+
 Timeline Review
 
 depends on
@@ -259,6 +333,6 @@ camera_plan
 
 +
 
-earthstudio_project
+keyframes and/or earthstudio_project
 
 No artifact directly edits another artifact.

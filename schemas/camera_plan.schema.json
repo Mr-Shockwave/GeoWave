@@ -1,0 +1,291 @@
+{
+  "$defs": {
+    "ArtifactKind": {
+      "enum": [
+        "project_config",
+        "research",
+        "route",
+        "elevation",
+        "camera_plan",
+        "keyframes",
+        "earthstudio",
+        "timeline_review",
+        "video_review",
+        "render",
+        "execution_trace",
+        "mod_intent",
+        "desktop_op"
+      ],
+      "title": "ArtifactKind",
+      "type": "string"
+    },
+    "ArtifactMeta": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "project_id": {
+          "title": "Project Id",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/ArtifactKind"
+        },
+        "parent_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Version"
+        },
+        "created_by": {
+          "title": "Created By",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "version": {
+          "default": "v1",
+          "title": "Version",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/ArtifactStatus",
+          "default": "created"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "review_score": {
+          "anyOf": [
+            {
+              "maximum": 100.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Review Score"
+        },
+        "dependencies": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Dependencies",
+          "type": "array"
+        },
+        "scenario_id": {
+          "$ref": "#/$defs/ScenarioId"
+        },
+        "mode": {
+          "$ref": "#/$defs/RunMode"
+        },
+        "extra": {
+          "additionalProperties": true,
+          "title": "Extra",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "project_id",
+        "kind",
+        "created_by",
+        "scenario_id",
+        "mode"
+      ],
+      "title": "ArtifactMeta",
+      "type": "object"
+    },
+    "ArtifactStatus": {
+      "enum": [
+        "created",
+        "reviewed",
+        "approved",
+        "consumed",
+        "archived"
+      ],
+      "title": "ArtifactStatus",
+      "type": "string"
+    },
+    "Movement": {
+      "enum": [
+        "zoom",
+        "orbit",
+        "point_to_point",
+        "follow_trail"
+      ],
+      "title": "Movement",
+      "type": "string"
+    },
+    "RunMode": {
+      "enum": [
+        "demo",
+        "lab",
+        "product"
+      ],
+      "title": "RunMode",
+      "type": "string"
+    },
+    "ScenarioId": {
+      "enum": [
+        "cycling_downtown",
+        "yosemite_backup",
+        "lab"
+      ],
+      "title": "ScenarioId",
+      "type": "string"
+    },
+    "Shot": {
+      "properties": {
+        "shot_id": {
+          "title": "Shot Id",
+          "type": "string"
+        },
+        "movement": {
+          "$ref": "#/$defs/Movement"
+        },
+        "duration_s": {
+          "exclusiveMinimum": 0,
+          "title": "Duration S",
+          "type": "number"
+        },
+        "target": {
+          "title": "Target",
+          "type": "string"
+        },
+        "altitude_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Altitude M"
+        },
+        "heading_deg": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Heading Deg"
+        },
+        "pitch_deg": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pitch Deg"
+        },
+        "roll_deg": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": 0.0,
+          "title": "Roll Deg"
+        },
+        "transition": {
+          "default": "ease_in_out",
+          "title": "Transition",
+          "type": "string"
+        },
+        "expected_goal": {
+          "default": "",
+          "title": "Expected Goal",
+          "type": "string"
+        },
+        "review_target": {
+          "default": "",
+          "title": "Review Target",
+          "type": "string"
+        }
+      },
+      "required": [
+        "shot_id",
+        "movement",
+        "duration_s",
+        "target"
+      ],
+      "title": "Shot",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "meta": {
+      "$ref": "#/$defs/ArtifactMeta"
+    },
+    "shots": {
+      "items": {
+        "$ref": "#/$defs/Shot"
+      },
+      "minItems": 1,
+      "title": "Shots",
+      "type": "array"
+    },
+    "total_duration_s": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Total Duration S"
+    },
+    "notes": {
+      "default": "",
+      "title": "Notes",
+      "type": "string"
+    }
+  },
+  "required": [
+    "meta",
+    "shots"
+  ],
+  "title": "CameraPlan",
+  "type": "object"
+}

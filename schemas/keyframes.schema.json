@@ -1,0 +1,295 @@
+{
+  "$defs": {
+    "ArtifactKind": {
+      "enum": [
+        "project_config",
+        "research",
+        "route",
+        "elevation",
+        "camera_plan",
+        "keyframes",
+        "earthstudio",
+        "timeline_review",
+        "video_review",
+        "render",
+        "execution_trace",
+        "mod_intent",
+        "desktop_op"
+      ],
+      "title": "ArtifactKind",
+      "type": "string"
+    },
+    "ArtifactMeta": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "project_id": {
+          "title": "Project Id",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/ArtifactKind"
+        },
+        "parent_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Version"
+        },
+        "created_by": {
+          "title": "Created By",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "version": {
+          "default": "v1",
+          "title": "Version",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/ArtifactStatus",
+          "default": "created"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "review_score": {
+          "anyOf": [
+            {
+              "maximum": 100.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Review Score"
+        },
+        "dependencies": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Dependencies",
+          "type": "array"
+        },
+        "scenario_id": {
+          "$ref": "#/$defs/ScenarioId"
+        },
+        "mode": {
+          "$ref": "#/$defs/RunMode"
+        },
+        "extra": {
+          "additionalProperties": true,
+          "title": "Extra",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "project_id",
+        "kind",
+        "created_by",
+        "scenario_id",
+        "mode"
+      ],
+      "title": "ArtifactMeta",
+      "type": "object"
+    },
+    "ArtifactStatus": {
+      "enum": [
+        "created",
+        "reviewed",
+        "approved",
+        "consumed",
+        "archived"
+      ],
+      "title": "ArtifactStatus",
+      "type": "string"
+    },
+    "KeyframeSample": {
+      "properties": {
+        "time_s": {
+          "minimum": 0,
+          "title": "Time S",
+          "type": "number"
+        },
+        "latitude": {
+          "maximum": 90,
+          "minimum": -90,
+          "title": "Latitude",
+          "type": "number"
+        },
+        "longitude": {
+          "maximum": 180,
+          "minimum": -180,
+          "title": "Longitude",
+          "type": "number"
+        },
+        "altitude_m": {
+          "title": "Altitude M",
+          "type": "number"
+        },
+        "heading_deg": {
+          "default": 0.0,
+          "title": "Heading Deg",
+          "type": "number"
+        },
+        "tilt_deg": {
+          "default": 60.0,
+          "title": "Tilt Deg",
+          "type": "number"
+        },
+        "roll_deg": {
+          "default": 0.0,
+          "title": "Roll Deg",
+          "type": "number"
+        },
+        "target_latitude": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Latitude"
+        },
+        "target_longitude": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Longitude"
+        },
+        "target_altitude_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Altitude M"
+        },
+        "ease": {
+          "default": "ease_in_out",
+          "title": "Ease",
+          "type": "string"
+        }
+      },
+      "required": [
+        "time_s",
+        "latitude",
+        "longitude",
+        "altitude_m"
+      ],
+      "title": "KeyframeSample",
+      "type": "object"
+    },
+    "RunMode": {
+      "enum": [
+        "demo",
+        "lab",
+        "product"
+      ],
+      "title": "RunMode",
+      "type": "string"
+    },
+    "ScenarioId": {
+      "enum": [
+        "cycling_downtown",
+        "yosemite_backup",
+        "lab"
+      ],
+      "title": "ScenarioId",
+      "type": "string"
+    }
+  },
+  "properties": {
+    "meta": {
+      "$ref": "#/$defs/ArtifactMeta"
+    },
+    "samples": {
+      "items": {
+        "$ref": "#/$defs/KeyframeSample"
+      },
+      "minItems": 1,
+      "title": "Samples",
+      "type": "array"
+    },
+    "compiler_version": {
+      "default": "0.1.0",
+      "title": "Compiler Version",
+      "type": "string"
+    },
+    "source_camera_plan_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Camera Plan Version"
+    },
+    "source_route_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Route Version"
+    },
+    "altitude_inferred": {
+      "default": false,
+      "title": "Altitude Inferred",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "meta",
+    "samples"
+  ],
+  "title": "KeyframesArtifact",
+  "type": "object"
+}

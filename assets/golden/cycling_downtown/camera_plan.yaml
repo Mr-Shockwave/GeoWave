@@ -1,0 +1,69 @@
+meta:
+  id: golden-cycling-camera-v1
+  project_id: golden-cycling_downtown
+  kind: camera_plan
+  parent_version: null
+  created_by: geowave.prompt2
+  created_at: "2026-07-12T00:00:00Z"
+  version: v1
+  status: created
+  confidence: 0.75
+  review_score: null
+  dependencies:
+    - golden-cycling-route-v1
+  scenario_id: cycling_downtown
+  mode: demo
+  extra:
+    style_primary: f1_drone
+    style_secondary: first_person
+    total_target_s: 15
+shots:
+  - shot_id: cyc_01_chase_rear
+    movement: follow_trail
+    duration_s: 4.0
+    target: rider_along_trail
+    altitude_m: 55
+    heading_deg: null
+    pitch_deg: -18
+    roll_deg: 0
+    transition: ease_in_out
+    expected_goal: F1 drone chase from behind; target locked to trail progress
+    review_target: rear three-quarter, stable follow
+  - shot_id: cyc_02_swing_front_cw
+    movement: orbit
+    duration_s: 4.0
+    target: rider_along_trail
+    altitude_m: 65
+    heading_deg: null
+    pitch_deg: -22
+    roll_deg: 0
+    transition: ease_in_out
+    expected_goal: Clockwise swing from back to front while target continues downhill
+    review_target: continuous bearing change, no altitude slam
+  - shot_id: cyc_03_top_front_to_back
+    movement: follow_trail
+    duration_s: 4.0
+    target: rider_along_trail
+    altitude_m: 95
+    heading_deg: null
+    pitch_deg: -55
+    roll_deg: 0
+    transition: ease_in_out
+    expected_goal: High top-down pass; camera slides front to back over moving target
+    review_target: clear road ribbon, safe clearance
+  - shot_id: cyc_04_ccw_rechase
+    movement: orbit
+    duration_s: 3.0
+    target: rider_along_trail
+    altitude_m: 60
+    heading_deg: null
+    pitch_deg: -20
+    roll_deg: 0
+    transition: ease_out
+    expected_goal: Counterclockwise recover to rear chase into Geary arrival; slight zoom-in
+    review_target: arrival readable at Arguello & Geary
+total_duration_s: 15
+notes: |
+  F1 race-drone language: target moves with the trail; camera relative position
+  cycles back→front (CW), high front→back, then CCW re-chase.
+  First-person is a referenced alternate style, not used in this 15s golden cut.

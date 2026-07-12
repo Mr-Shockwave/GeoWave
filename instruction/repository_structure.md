@@ -1,48 +1,68 @@
 # Repository Structure
 
-Version: Phase 1
+Version: Phase 1 Demo-Safe + Phase 1a contracts
+
+Authority: see `00_index.md`
 
 ---
 
 ```
 geostory-agent/
 
-docs/
+    docs/
 
-schemas/
+    instruction/
 
-prompts/
+    schemas/
 
-frontend/
+    prompts/
 
-backend/
+    frontend/
 
-agents/
+    backend/
 
-orchestrator/
+    agents/
 
-tools/
+    orchestrator/
 
-memory/
+    tools/
 
-guidelines/
+    memory/
 
-project/
+    guidelines/
 
-tests/
+    project/
 
-scripts/
+    assets/
 
-assets/
+        golden/
+
+            cycling_downtown/
+
+            yosemite_backup/
+
+    tests/
+
+    scripts/
 ```
 
 ---
 
 # docs/
 
-Architecture.
+Architecture notes for humans.
 
 Never contains executable code.
+
+Phase 1 planning sources may live under `instruction/` until promoted into `docs/`.
+
+---
+
+# instruction/
+
+Canonical Phase 1 / Phase 1a / Phase 2 instruction markdown (this folder).
+
+Start at `00_index.md`.
 
 ---
 
@@ -52,7 +72,11 @@ Project-wide schemas.
 
 Examples
 
-camera_plan.yaml
+camera_plan.schema.yaml
+
+keyframes.schema.json
+
+timeline_review.schema.yaml
 
 review.schema.yaml
 
@@ -61,6 +85,14 @@ memory.schema.yaml
 project.schema.yaml
 
 route.schema.yaml
+
+desktop_op.schema.yaml
+
+execution_trace.schema.yaml
+
+elevation_profile.schema.yaml
+
+mod_intent.schema.yaml
 
 ---
 
@@ -91,6 +123,8 @@ route/
 
 camera/
 
+keyframe_compiler/
+
 desktop/
 
 timeline_review/
@@ -100,6 +134,8 @@ video_review/
 memory/
 
 guideline/
+
+validation/
 ```
 
 ---
@@ -114,7 +150,7 @@ Google Search
 
 Google Maps
 
-Google Earth Studio
+Google Earth Studio helpers
 
 Earth Pro
 
@@ -125,6 +161,14 @@ Render
 KMZ parser
 
 Video parser
+
+Terrain elevation / DEM sampler
+
+H Company adapter (`DesktopExecutor`)
+
+NemoClaw adapter (`ValidationPort`)
+
+Local allowlist gate (`ValidationPort`)
 
 ---
 
@@ -140,7 +184,11 @@ Retry manager
 
 Validation manager
 
+Mode manager (Demo / Lab / Product)
+
 Artifact dispatcher
+
+Constraint engine (terrain clearance + motion envelopes)
 
 ---
 
@@ -153,7 +201,7 @@ Example
 ```
 project/
 
-2026-07-11-hurricane-milton/
+2026-07-12-cycling-downtown/
 
 inputs/
 
@@ -170,6 +218,22 @@ memory/
 
 ---
 
+# assets/golden/
+
+Prepared judging packs.
+
+cycling_downtown/
+
+README + elevation fixture + camera_plan + earthstudio (ESP) + mp4 + expected reviews as available
+
+Route KMZ: prefer live H Company generation for Demo; fixture KMZ optional later
+
+yosemite_backup/
+
+Team-supplied KMZ (drop-in), camera_plan, earthstudio, mp4, expected reviews, elevation fixture
+
+---
+
 # Artifacts
 
 ```
@@ -177,7 +241,11 @@ research/
 
 routes/
 
+elevation/
+
 camera/
+
+keyframes/
 
 earthstudio/
 
@@ -187,6 +255,9 @@ video_review/
 
 render/
 
+execution/
+
+mods/
 ```
 
 Everything is versioned.
@@ -205,6 +276,8 @@ User Memory
 
 Global Memory
 
+Phase 1 scaffold acceptable.
+
 ---
 
 # Guidelines
@@ -219,6 +292,10 @@ Scoring Rubrics
 
 Safety Rules
 
+Demo NemoClaw / local allowlist notes
+
+Seed cinematic rules may also live in `instruction/cinematic_drone_rules.md` until promoted here.
+
 ---
 
 # Tests
@@ -229,14 +306,22 @@ Regression suite.
 
 Golden outputs.
 
+CU warm-session smoke tests.
+
+NemoClaw allowlist smoke tests.
+
+Terrain clearance unit tests (illegal skim never reaches H Company).
+
+Modification blend discontinuity tests.
+
 ---
 
-# Assets
+# Scripts
 
-Reference videos.
+Judging dry-run helpers
 
-Reference images.
+Warm Earth Studio session checklist
 
-Example KMZ.
+Backup recording checklist
 
-Example projects.
+`DRY_RUN=1` cycling_downtown path with fixtures

@@ -1,0 +1,46 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+.venv/
+venv/
+
+# Env / secrets
+.env
+.env.local
+*.pem
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Runtime projects (keep structure via .gitkeep)
+project/*/
+!project/.gitkeep
+# Accidental path if someone ran init without a slash (safe to delete locally)
+/project20*/
+
+# Large / private golden media (docs may reference; do not force-commit)
+assets/golden/**/*.mp4
+assets/recordings/**/*.mp4
+assets/recordings/**/*.mov
+assets/recordings/**/*.mkv
+assets/golden/**/*.esp
+assets/golden/**/*.kmz
+assets/golden/**/*.kml
+!assets/golden/**/README.md
+!assets/recordings/**/README.md

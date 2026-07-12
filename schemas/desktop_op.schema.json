@@ -1,0 +1,55 @@
+{
+  "description": "Layer-A semantic Studio op (see desktop_execution_contract.md).",
+  "properties": {
+    "op": {
+      "title": "Op",
+      "type": "string"
+    },
+    "args": {
+      "additionalProperties": true,
+      "title": "Args",
+      "type": "object"
+    },
+    "time_s": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Time S"
+    },
+    "attrs": {
+      "additionalProperties": true,
+      "title": "Attrs",
+      "type": "object"
+    },
+    "ease": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ease"
+    },
+    "tolerance": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Tolerance",
+      "type": "object"
+    }
+  },
+  "required": [
+    "op"
+  ],
+  "title": "DesktopOp",
+  "type": "object"
+}

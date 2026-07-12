@@ -1,0 +1,68 @@
+meta:
+  id: golden-yosemite-camera-v1
+  project_id: golden-yosemite_backup
+  kind: camera_plan
+  parent_version: null
+  created_by: geowave.prompt5
+  created_at: "2026-07-12T00:00:00Z"
+  version: v2
+  status: created
+  confidence: 0.75
+  review_score: null
+  dependencies:
+    - golden-yosemite-route-v1
+  scenario_id: yosemite_backup
+  mode: demo
+  extra:
+    style_primary: first_person
+    style_secondary: none
+    total_target_s: 30
+shots:
+  - shot_id: yos_fp_01_launch
+    movement: follow_trail
+    duration_s: 6.0
+    target: along_trail_pov
+    altitude_m: 2850
+    heading_deg: null
+    pitch_deg: -12
+    roll_deg: 0
+    transition: ease_in
+    expected_goal: First-person launch along ridge path looking forward
+    review_target: horizon stable, path ahead readable
+  - shot_id: yos_fp_02_descent
+    movement: follow_trail
+    duration_s: 8.0
+    target: along_trail_pov
+    altitude_m: 2500
+    heading_deg: null
+    pitch_deg: -14
+    roll_deg: 0
+    transition: ease_in_out
+    expected_goal: POV descent toward valley; slight speed-up feel via path progress
+    review_target: continuous forward motion, no orbit swing
+  - shot_id: yos_fp_03_valley_push
+    movement: follow_trail
+    duration_s: 8.0
+    target: along_trail_pov
+    altitude_m: 2000
+    heading_deg: null
+    pitch_deg: -16
+    roll_deg: 0
+    transition: ease_in_out
+    expected_goal: First-person push into valley corridor
+    review_target: clearance above terrain
+  - shot_id: yos_fp_04_tunnel_view
+    movement: follow_trail
+    duration_s: 8.0
+    target: tunnel_view_approach_pov
+    altitude_m: 1600
+    heading_deg: null
+    pitch_deg: -10
+    roll_deg: 0
+    transition: ease_out
+    expected_goal: POV arrival toward Tunnel View / valley entrance
+    review_target: iconic valley ahead in frame
+total_duration_s: 30
+notes: |
+  FIRST-PERSON / POV along the KMZ tour path (not F1 drone).
+  Camera stays on-path looking forward. 30s locked to ESP.

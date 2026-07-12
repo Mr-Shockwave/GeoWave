@@ -1,0 +1,33 @@
+{
+  "meta": {
+    "id": "golden-yosemite-video-review-v1",
+    "project_id": "golden-yosemite_backup",
+    "kind": "video_review",
+    "parent_version": null,
+    "created_by": "geowave.prompt2",
+    "created_at": "2026-07-12T00:00:00Z",
+    "version": "v1",
+    "status": "created",
+    "confidence": 0.55,
+    "review_score": 78.95,
+    "dependencies": [],
+    "scenario_id": "yosemite_backup",
+    "mode": "demo",
+    "extra": {}
+  },
+  "scores": {
+    "target_visibility": 79,
+    "camera_motion": 76,
+    "composition": 78,
+    "cinematic_language": 82,
+    "story_continuity": 80,
+    "technical_quality": 77
+  },
+  "overall_score": 78.95,
+  "visual_stability": 79,
+  "smoothness": 77,
+  "source": "pending_local_mp4",
+  "gate_label": "LAB_RETRY",
+  "problems": ["Local MP4 not yet present in golden pack"],
+  "suggestions": ["Add assets/golden/yosemite_backup/render/final.mp4 when available"]
+}

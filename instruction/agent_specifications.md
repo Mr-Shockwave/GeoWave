@@ -1,6 +1,6 @@
 # Agent Specifications
 
-Version: Phase 1
+Version: Phase 1 Demo-Safe
 
 ---
 
@@ -28,11 +28,15 @@ Purpose
 
 Understand user intent.
 
+Select Demo / Lab / Product behavior for the run.
+
 Input
 
 User request
 
 Preferences
+
+Mode
 
 Output
 
@@ -41,6 +45,8 @@ Project configuration
 Animation objective
 
 Execution mode
+
+Scenario id (cycling_downtown / yosemite_backup / lab)
 
 Tools
 
@@ -78,6 +84,8 @@ Optional user references
 
 Never creates routes.
 
+Demo: live preferred; golden warm-cache allowed.
+
 ---
 
 # Route Planner
@@ -89,6 +97,8 @@ Generate geographical path.
 Input
 
 Research Report
+
+or prepared KMZ (Yosemite backup)
 
 Output
 
@@ -107,6 +117,12 @@ KML parser
 Route generators
 
 Never edits camera.
+
+Note
+
+Yosemite backup KMZ may lack altitude.
+
+Elevation fields may be null; downstream compiler infers altitude.
 
 ---
 
@@ -144,6 +160,40 @@ Never touches Google Earth Studio.
 
 ---
 
+# Keyframe Compiler
+
+Purpose
+
+Translate cinematic intent into an explicit keyframe table.
+
+Input
+
+camera_plan.yaml
+
+route / KMZ metadata
+
+guidelines
+
+Output
+
+keyframes.json
+
+Owns
+
+Deterministic timing samples
+
+Altitude inference when route elevation is missing
+
+Easing targets
+
+Heading / pitch / roll samples
+
+Never operates Earth Studio UI.
+
+Phase 1: schema required; implementation attempted (Lab may consume it).
+
+---
+
 # Desktop Operator
 
 Purpose
@@ -158,25 +208,35 @@ Input
 
 Camera Plan
 
+keyframes.json (when available)
+
+KMZ path
+
+Golden Earth Studio project path (Demo)
+
 Output
 
 Earth Studio project
 
 Execution log
 
-Capabilities
+Capabilities (Phase 1 Demo)
 
 Browser
 
-Google Earth Studio
+Google Earth Studio warm session
 
-Google Maps
+KMZ import (required for judging)
 
-Google Earth Pro
+Open / play / scrub
 
-Filesystem
+Save
 
-Rendering
+Optional render start
+
+Capabilities (Phase 1 Lab)
+
+Attempt apply keyframes.json
 
 Never makes creative decisions.
 
@@ -186,11 +246,11 @@ Never makes creative decisions.
 
 Purpose
 
-Review timeline.
+Review timeline / plan quality.
 
 Input
 
-Earth Studio project
+Earth Studio project and/or keyframes.json
 
 Camera Plan
 
@@ -204,7 +264,9 @@ Quality scoring
 
 Improvement suggestions
 
-Retry decision
+Retry recommendation (Lab)
+
+Demo mode: scores are shown; hard block disabled.
 
 ---
 
@@ -224,6 +286,8 @@ Output
 
 video_review.json
 
+Demo mode may score the golden MP4 for presentation.
+
 ---
 
 # Memory Manager
@@ -241,6 +305,8 @@ Output
 Memory delta
 
 Never changes project.
+
+Phase 1: scaffold OK; not required for Demo Done.
 
 ---
 
@@ -264,6 +330,8 @@ Updated guideline version
 
 Requires approval.
 
+Phase 1: scaffold OK; not required for Demo Done.
+
 ---
 
 # Validation Agent
@@ -276,6 +344,8 @@ Implementation
 
 NVIDIA NemoClaw
 
+https://github.com/NVIDIA/NemoClaw
+
 Owns
 
 Policy
@@ -286,7 +356,11 @@ Retry permission
 
 Human escalation
 
+Demo allowlist Auto Approval for judging
+
 No creative reasoning.
+
+Required in Phase 1 (main sponsor).
 
 ---
 
@@ -299,3 +373,5 @@ Coordinate entire workflow.
 Never performs work.
 
 Only dispatches work.
+
+Selects Demo / Lab / Product paths.

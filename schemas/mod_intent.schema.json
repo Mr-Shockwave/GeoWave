@@ -1,0 +1,213 @@
+{
+  "$defs": {
+    "ArtifactKind": {
+      "enum": [
+        "project_config",
+        "research",
+        "route",
+        "elevation",
+        "camera_plan",
+        "keyframes",
+        "earthstudio",
+        "timeline_review",
+        "video_review",
+        "render",
+        "execution_trace",
+        "mod_intent",
+        "desktop_op"
+      ],
+      "title": "ArtifactKind",
+      "type": "string"
+    },
+    "ArtifactMeta": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "project_id": {
+          "title": "Project Id",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/ArtifactKind"
+        },
+        "parent_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Version"
+        },
+        "created_by": {
+          "title": "Created By",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "version": {
+          "default": "v1",
+          "title": "Version",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/ArtifactStatus",
+          "default": "created"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "review_score": {
+          "anyOf": [
+            {
+              "maximum": 100.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Review Score"
+        },
+        "dependencies": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Dependencies",
+          "type": "array"
+        },
+        "scenario_id": {
+          "$ref": "#/$defs/ScenarioId"
+        },
+        "mode": {
+          "$ref": "#/$defs/RunMode"
+        },
+        "extra": {
+          "additionalProperties": true,
+          "title": "Extra",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "project_id",
+        "kind",
+        "created_by",
+        "scenario_id",
+        "mode"
+      ],
+      "title": "ArtifactMeta",
+      "type": "object"
+    },
+    "ArtifactStatus": {
+      "enum": [
+        "created",
+        "reviewed",
+        "approved",
+        "consumed",
+        "archived"
+      ],
+      "title": "ArtifactStatus",
+      "type": "string"
+    },
+    "RunMode": {
+      "enum": [
+        "demo",
+        "lab",
+        "product"
+      ],
+      "title": "RunMode",
+      "type": "string"
+    },
+    "ScenarioId": {
+      "enum": [
+        "cycling_downtown",
+        "yosemite_backup",
+        "lab"
+      ],
+      "title": "ScenarioId",
+      "type": "string"
+    }
+  },
+  "description": "Natural-language modification request before patch/blend.",
+  "properties": {
+    "meta": {
+      "$ref": "#/$defs/ArtifactMeta"
+    },
+    "user_text": {
+      "title": "User Text",
+      "type": "string"
+    },
+    "target_section": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Target Section"
+    },
+    "t0_s": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "T0 S"
+    },
+    "t1_s": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "T1 S"
+    },
+    "blend_window_s": {
+      "default": 2.0,
+      "exclusiveMinimum": 0,
+      "title": "Blend Window S",
+      "type": "number"
+    }
+  },
+  "required": [
+    "meta",
+    "user_text"
+  ],
+  "title": "ModIntent",
+  "type": "object"
+}

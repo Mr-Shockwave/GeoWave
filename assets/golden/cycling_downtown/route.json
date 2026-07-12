@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "id": "golden-cycling-route-v1",
+    "project_id": "golden-cycling_downtown",
+    "kind": "route",
+    "parent_version": null,
+    "created_by": "geowave.prompt2",
+    "created_at": "2026-07-12T00:00:00Z",
+    "version": "v1",
+    "status": "created",
+    "confidence": 0.65,
+    "review_score": null,
+    "dependencies": [],
+    "scenario_id": "cycling_downtown",
+    "mode": "demo",
+    "extra": {
+      "note": "Approximate agent-test polyline; live KMZ preferred via H Company"
+    }
+  },
+  "points": [
+    {
+      "latitude": 37.7986,
+      "longitude": -122.478,
+      "elevation_m": null,
+      "name": "Picnic Lookout (approx)"
+    },
+    {
+      "latitude": 37.7955,
+      "longitude": -122.474,
+      "elevation_m": null,
+      "name": "Presidio descent mid-1"
+    },
+    {
+      "latitude": 37.7905,
+      "longitude": -122.4685,
+      "elevation_m": null,
+      "name": "Presidio descent mid-2"
+    },
+    {
+      "latitude": 37.7855,
+      "longitude": -122.4635,
+      "elevation_m": null,
+      "name": "Approach Arguello"
+    },
+    {
+      "latitude": 37.781,
+      "longitude": -122.4585,
+      "elevation_m": null,
+      "name": "Arguello Blvd & Geary Blvd"
+    }
+  ],
+  "distance_m": 2800,
+  "estimated_duration_s": 15,
+  "source": "golden_fixture_approximate",
+  "kmz_path": null,
+  "confidence": 0.65
+}

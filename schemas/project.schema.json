@@ -1,0 +1,207 @@
+{
+  "$defs": {
+    "ArtifactKind": {
+      "enum": [
+        "project_config",
+        "research",
+        "route",
+        "elevation",
+        "camera_plan",
+        "keyframes",
+        "earthstudio",
+        "timeline_review",
+        "video_review",
+        "render",
+        "execution_trace",
+        "mod_intent",
+        "desktop_op"
+      ],
+      "title": "ArtifactKind",
+      "type": "string"
+    },
+    "ArtifactMeta": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "project_id": {
+          "title": "Project Id",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/ArtifactKind"
+        },
+        "parent_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Version"
+        },
+        "created_by": {
+          "title": "Created By",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "version": {
+          "default": "v1",
+          "title": "Version",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/ArtifactStatus",
+          "default": "created"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "review_score": {
+          "anyOf": [
+            {
+              "maximum": 100.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Review Score"
+        },
+        "dependencies": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Dependencies",
+          "type": "array"
+        },
+        "scenario_id": {
+          "$ref": "#/$defs/ScenarioId"
+        },
+        "mode": {
+          "$ref": "#/$defs/RunMode"
+        },
+        "extra": {
+          "additionalProperties": true,
+          "title": "Extra",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "project_id",
+        "kind",
+        "created_by",
+        "scenario_id",
+        "mode"
+      ],
+      "title": "ArtifactMeta",
+      "type": "object"
+    },
+    "ArtifactStatus": {
+      "enum": [
+        "created",
+        "reviewed",
+        "approved",
+        "consumed",
+        "archived"
+      ],
+      "title": "ArtifactStatus",
+      "type": "string"
+    },
+    "RunMode": {
+      "enum": [
+        "demo",
+        "lab",
+        "product"
+      ],
+      "title": "RunMode",
+      "type": "string"
+    },
+    "ScenarioId": {
+      "enum": [
+        "cycling_downtown",
+        "yosemite_backup",
+        "lab"
+      ],
+      "title": "ScenarioId",
+      "type": "string"
+    }
+  },
+  "description": "Root project configuration written at init time.",
+  "properties": {
+    "meta": {
+      "$ref": "#/$defs/ArtifactMeta"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "prompt": {
+      "title": "Prompt",
+      "type": "string"
+    },
+    "scenario_id": {
+      "$ref": "#/$defs/ScenarioId"
+    },
+    "mode": {
+      "$ref": "#/$defs/RunMode"
+    },
+    "duration_s": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Duration S"
+    },
+    "movement_constraints": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Movement Constraints",
+      "type": "array"
+    },
+    "notes": {
+      "default": "",
+      "title": "Notes",
+      "type": "string"
+    }
+  },
+  "required": [
+    "meta",
+    "title",
+    "prompt",
+    "scenario_id",
+    "mode"
+  ],
+  "title": "ProjectConfig",
+  "type": "object"
+}

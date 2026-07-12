@@ -1,8 +1,10 @@
 # GeoStory Agent
 
-Version: MVP v1
+Version: MVP v1 Demo-Safe
 
-Status: Phase 1
+Status: Phase 1 / Phase 1a
+
+Authority: see `00_index.md`
 
 ---
 
@@ -72,13 +74,13 @@ Human review mode
 
 Manual editing
 
-The project should never depend on autonomous execution.
+Demo mode must never depend on flaky live execution alone.
 
 ---
 
 ## 4. Continuous Improvement
 
-The system continuously accumulates:
+The system accumulates:
 
 Project memory
 
@@ -88,9 +90,13 @@ User preferences
 
 Each layer is isolated.
 
+Phase 1 may scaffold memory; live learning is not required for Demo Done.
+
 ---
 
 # Core Sponsors
+
+Sponsors are **adapters behind ports we own**. See `sponsor_coupling.md`.
 
 ## H Company
 
@@ -98,37 +104,38 @@ Responsible for desktop interaction.
 
 It controls browser applications and desktop applications through Computer Use.
 
-Responsibilities include:
+Phase 1 / 1a responsibilities:
 
-- operating Google Earth Studio
-
+- operating Google Earth Studio (warm session for judging)
 - importing KMZ
-
-- modifying keyframes
-
-- exporting projects
-
-- rendering
-
-- operating browser pages
+- writing / updating keyframes from Layer-A semantic ops
+- saving the editable Studio project (ESP)
+- optional render when reliable
 
 H Company never determines cinematic language.
 
-It only executes.
+It only executes behind `DesktopExecutor` (live adapter or `MockExecutor` for CI / backup).
 
 ---
 
 ## NVIDIA NemoClaw
 
-Responsible for validation.
+Responsible for validation of irreversible actions.
 
-Every irreversible action passes through validation.
+https://github.com/NVIDIA/NemoClaw
+
+**Both paths are first-class:**
+
+1. **Local allowlist gate** — always available for Demo Done and dry-run
+2. **NemoClaw adapter** — integrate when possible; same `ValidationPort` interface
+
+Every irreversible action passes through validation (local and/or NemoClaw).
 
 Examples:
 
-Generate route
+Generate / overwrite project
 
-Overwrite project
+Import into Earth Studio
 
 Render
 
@@ -138,9 +145,11 @@ Delete
 
 Network access
 
-Auto Approval enables policy-based approval.
+Auto Approval enables policy-based approval (demo allowlist for judging).
 
 Manual mode pauses for user confirmation.
+
+Talk track names NemoClaw; demo reliability must not require it live.
 
 ---
 
@@ -158,45 +167,45 @@ Interactive directing.
 
 # Phase 1 Goal
 
+Ship a demo-safe judging experience that is still cool and useful (~1:30–2:00).
+
 Input:
 
-Natural language location request
+Locked golden scenarios
 
-or
+Primary: Cycling downtown — Picnic Lookout → Arguello & Geary (`cycling_downtown`)
 
-Multiple locations
+Backup: Yosemite wingsuit Clouds Rest → Tunnel View (`yosemite_backup`)
 
-or
+Optional lab: natural language / arbitrary KMZ
 
-KML/KMZ trail
+Interactive modifications after first cut, e.g. “zoom faster in this section”
 
-Optional:
+Output (priority):
 
-Desired animation duration
+1. **Google Earth Studio project (ESP)** — primary, user-editable keyframes (mandatory)
+2. **Cool MP4** — important; pre-rendered golden allowed in Demo mode; live render is a bonus
+3. Visible artifact spine (research, route, elevation profile, camera plan, reviews)
+4. H Company Studio beat (KMZ import + keyframe apply when possible)
+5. Validation beat (local allowlist and/or NemoClaw)
 
-Desired camera functions
+Terrain elevation sampling (MapLibre-compatible DEM / equivalent) constrains camera altitude before keyframes are applied.
 
-Reference videos
+Agent modifications patch a time window and blend forward so the remaining path reconnects smoothly.
 
-Reference articles
-
-Images
-
-Output:
-
-Google Earth Studio project
-
-or
-
-Automatically rendered animation
-
-depending on approval mode.
+Optional Product mode: Research + KMZ + Camera Plan brief even without perfect CU.
 
 ---
 
-# Non Goals
+# Non Goals (Phase 1)
 
-Phase 1 intentionally excludes:
+Phase 1 intentionally excludes or defers:
+
+Open-world exact disaster-footprint geolocation as a hard requirement
+
+Hard score ≥90 deadlock before export
+
+Cold Google login + cold render as the only judging path
 
 Premiere
 
@@ -212,38 +221,38 @@ Complex storyboard generation
 
 Multi-scene documentaries
 
-These belong to later phases.
+Gradium voice directing
+
+These belong to Phase 2 (or later).
 
 ---
 
 # Success Criteria
 
-The MVP succeeds if it can autonomously:
+## Demo Done
 
-Research
+Judges see:
 
-↓
+Research / plan / elevation artifacts (live preferred; golden OK)
 
-Generate route
+H Company operating Earth Studio (KMZ import; keyframes when possible)
 
-↓
+Editable ESP as the primary deliverable
 
-Generate camera plan
+Cool final animation (golden MP4 allowed)
 
-↓
+Validation gate (local allowlist and/or NemoClaw)
 
-Operate Google Earth Studio
+Optional: one interactive modification + smooth blend
 
-↓
+Without requiring perfect open-world autonomy.
 
-Review timeline
+## Lab Done
 
-↓
+Compiler → CU keyframe apply attempted with measurable success rate.
 
-Iterate
+Terrain constraint rejects illegal skim in unit test.
 
-↓
+## Product Done
 
-Produce a smooth animation
-
-without manual software operation.
+Human-usable geographic cinematography brief export.

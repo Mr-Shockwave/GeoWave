@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "id": "golden-cycling-elevation-v1",
+    "project_id": "golden-cycling_downtown",
+    "kind": "elevation",
+    "parent_version": null,
+    "created_by": "geowave.prompt2",
+    "created_at": "2026-07-12T00:00:00Z",
+    "version": "v1",
+    "status": "created",
+    "confidence": 0.55,
+    "review_score": null,
+    "dependencies": ["golden-cycling-route-v1"],
+    "scenario_id": "cycling_downtown",
+    "mode": "demo",
+    "extra": {
+      "note": "Synthetic fixture only — not live DEM"
+    }
+  },
+  "samples": [
+    {"latitude": 37.7986, "longitude": -122.478, "terrain_elev_m": 85, "along_track_m": 0},
+    {"latitude": 37.7955, "longitude": -122.474, "terrain_elev_m": 72, "along_track_m": 700},
+    {"latitude": 37.7905, "longitude": -122.4685, "terrain_elev_m": 58, "along_track_m": 1400},
+    {"latitude": 37.7855, "longitude": -122.4635, "terrain_elev_m": 48, "along_track_m": 2100},
+    {"latitude": 37.781, "longitude": -122.4585, "terrain_elev_m": 42, "along_track_m": 2800}
+  ],
+  "source": "synthetic_fixture",
+  "min_clearance_m": 10
+}

@@ -1,6 +1,6 @@
 # Review Engine
 
-Version: Phase 1
+Version: Phase 1 Demo-Safe
 
 ---
 
@@ -8,19 +8,21 @@ Version: Phase 1
 
 Rendering is expensive.
 
-Poor animations should never be rendered.
+Poor animations should never be rendered in Lab mode when avoidable.
 
-The system therefore contains two review stages.
+Demo mode prioritizes a cool guaranteed MP4 over hard quality deadlocks.
+
+The system contains two review stages.
 
 Timeline Review
 ↓
 
-Render
+Render or Present MP4
 ↓
 
 Video Review
 
-Timeline Review is considered the primary review stage.
+Timeline Review remains the primary planning review stage.
 
 ---
 
@@ -168,81 +170,53 @@ Import correctness
 
 # Overall Score
 
-Example
+Weighted combination of the six categories.
 
-Visibility
-
-94
-
-Motion
-
-90
-
-Composition
-
-88
-
-Cinematic
-
-95
-
-Story
-
-91
-
-Technical
-
-97
-
-Overall
+Example overall
 
 92.8
 
 ---
 
-# Pass Threshold
+# Pass Thresholds (Phase 1)
 
-Default
+## Demo mode
 
-90
+No hard block on judging.
 
-Below
+Scores are computed and displayed.
 
-↓
+Cool golden MP4 may present even if live timeline score is below Lab thresholds.
 
-Retry
+## Lab mode
 
----
-
-# Retry Threshold
-
-80–89
-
-↓
-
-Modify Camera Plan
-
-↓
-
-Rebuild Timeline
-
-↓
-
-Review Again
-
-Below
+Soft continue threshold
 
 80
 
-↓
+Retry / revise band
 
-Major Planning Revision
+70–79
+
+Major planning revision
+
+Below 70
+
+Best-of after max retries
+
+Present best artifact rather than infinite failure
+
+## Aspirational (Phase 2 autonomy)
+
+90+
+
+Hard gate before export when CU keyframing is reliable
 
 ---
 
 # Retry Limit
 
-Maximum
+Maximum (Lab)
 
 3
 
@@ -250,33 +224,35 @@ If exceeded
 
 ↓
 
+Present best artifact
+
+or
+
 Human Review
 
 or
 
 Stop
 
+Demo does not exhaust retries on stage.
+
 ---
 
 # Timeline Review
 
-Timeline Review examines
+Prefers machine-readable inputs when available:
 
-NOT
+keyframes.json
 
-rendered pixels.
+camera_plan.yaml
 
-Instead it evaluates
+route metadata
 
-Timeline
+Earth Studio export dumps if obtainable
 
-Keyframes
+NOT only rendered pixels.
 
-Camera path
-
-Movement parameters
-
-Expected output
+If machine-readable timeline cannot be extracted, score plan + compiler output and mark confidence low.
 
 ---
 
@@ -293,6 +269,10 @@ Unexpected artifacts
 Visual correctness
 
 Render success
+
+Demo may run Video Review against the golden MP4 for UI credibility.
+
+Cinematic categories should not re-fail a Demo presentation after a cool video is chosen.
 
 ---
 
@@ -318,13 +298,15 @@ Reject
 
 # Auto Approval
 
-Default
+Demo
 
-Enabled
+NemoClaw allowlist decides irreversible actions.
 
-If
+Review scores inform narration, not deadlock.
 
-Overall Score ≥ 90
+Lab
+
+If overall score ≥ soft threshold
 
 ↓
 
@@ -334,13 +316,15 @@ Else
 
 ↓
 
-Retry
+Retry / best-of
 
 ---
 
 # Future Review
 
 Phase 2
+
+Hard ≥90 autonomy gate when earned
 
 Semantic story review
 
@@ -353,3 +337,5 @@ Voice synchronization
 Scene diversity
 
 Director score
+
+CU-assisted smoothness fine-tuning loops

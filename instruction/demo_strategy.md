@@ -1,8 +1,12 @@
 # Demo Strategy
 
-Hackathon
+Hackathon Judging
 
-2 Minutes
+~1 Minute 30 Seconds – 2 Minutes
+
+(Public demo may differ; this doc is the Phase 1 judging script.)
+
+Authority: subordinate to `phase1a_demo_scope.md` for product truth; this file owns **judging choreography and fallbacks**.
 
 ---
 
@@ -14,115 +18,144 @@ Show the magic first.
 
 Explain later.
 
+Priority when time is short:
+
+1. Cool final video (and/or visible ESP timeline)
+2. Visible H Company Earth Studio control (KMZ import + keyframes when possible)
+3. Live research / route / elevation / camera
+4. Validation flash (local allowlist and/or NemoClaw)
+5. Interactive modify + blend (if time)
+6. Architecture closer
+
 ---
 
-# Demo Flow
+# Scenarios
+
+## Primary
+
+Cycling downtown (`cycling_downtown`)
+
+Picnic Lookout, Presidio → Arguello Blvd & Geary Blvd
+
+Live Demo prefers H Company generating / importing the route KMZ.
+
+## Backup
+
+Yosemite wingsuit (`yosemite_backup`)
+
+Clouds Rest Peak → Tunnel View (Yosemite Valley entrance)
+
+Team drops prepared KMZ into `assets/golden/yosemite_backup/`
+
+Camera plan + terrain service enforce safe altitudes
+
+Never rely on live internet for backup.
+
+---
+
+# Judging Flow (~1:45 preferred; cut to ~1:30 if needed)
 
 0:00
 
-User enters
+User enters primary prompt (or one-click golden run)
 
-"Hurricane Milton"
+“Cycling downtown”
 
 ---
 
 0:10
 
-Research starts
+Research / route artifacts appear
 
-Coordinates appear
+Prefer live Decision agents
 
-Artifacts appear
+Warm-cache is acceptable if live fails; do not stall
 
 ---
 
 0:20
 
-Route generated
+Elevation profile sampled (terrain DEM)
 
-KMZ displayed
+Constraint story ready (clearance floor)
+
+---
+
+0:25
+
+Validation gate lights up (NemoClaw preferred / mandatory adapter; local allowlist fallback)
+
+Irreversible action approved (import / open / apply project)
 
 ---
 
 0:30
 
-Camera Plan generated
+Camera plan shots shown briefly
 
-Shots displayed
-
-Review score shown
+Optional: show a blocked illegal skim rejected by constraints
 
 ---
 
 0:40
 
-H Company begins operating
-
-Earth Studio opens
-
-Timeline edits itself
-
-Keyframes appear
+H Company operates Google Earth Studio (warm session)
 
 Imports KMZ
 
-Creates animation
+Writes keyframes (Lab / Product path; Demo may open golden ESP if apply is flaky)
+
+Saves editable project
+
+Playback or scrub so judges see motion
 
 ---
 
-1:10
+1:05
 
-Timeline review
-
-Score
-
-94
-
-Pass
+Timeline review score (soft / expected golden scores OK)
 
 ---
 
-1:20
+1:15
 
-Render
+User modification (if time / Lab)
 
-Progress
+“Zoom faster into landfall”
+
+Agent patches window + blends forward
+
+Timeline updates smoothly into existing path
+
+Else skip to deliverables
 
 ---
 
 1:30
 
-Final video
+Deliverables
+
+Show ESP as primary outcome
+
+Play cool MP4 (pre-rendered golden allowed and preferred for reliability)
+
+Live render is a bonus only if already warm
 
 ---
 
-1:45
+1:40
 
-Memory update
+One-line architecture
 
-Guideline update proposal
+Decision → Terrain constraints → Studio execution → Modify/blend → Validation
 
-Review history
+Point at artifacts + H Company + ValidationPort (NemoClaw-ready)
 
 ---
 
-1:55
+1:45 / 1:30
 
-Final architecture slide
-
-Decision
-
-↓
-
-Execution
-
-↓
-
-Evaluation
-
-↓
-
-Learning
+Stop cleanly
 
 ---
 
@@ -130,53 +163,49 @@ Learning
 
 Technicality
 
-Autonomous desktop operation
+Autonomous desktop operation (H Company adapter)
 
 Artifact-driven architecture
 
-Self-review loop
+Terrain elevation constraints (code, not prompts alone)
 
-Memory
+ValidationPort — local allowlist + NemoClaw when available
 
-Validation
+Self-review rubrics (even with soft demo gates)
 
----
+Interactive modify + smooth reconnect
 
 Creativity
 
 AI cinematographer
 
-Instead of
-
-Animation generator
-
----
+Not merely an animation generator
 
 Usefulness
 
-Content creators
+Teachers, journalists, researchers, travel creators
 
-Teachers
-
-Journalists
-
-Researchers
-
-Travel creators
-
----
+Editable Earth Studio projects + geographic story briefs
 
 Track Alignment
 
-H Company
+H Company — desktop operation / KMZ / keyframes
 
-Desktop operation
+NemoClaw — validation (real integration when possible; local gate always)
 
-NemoClaw
+---
 
-Validation
+# Live vs Guaranteed
 
-Auto approval
+| Beat | Prefer | Guaranteed fallback |
+|------|--------|---------------------|
+| Research / route / camera / elevation | Live agents + DEM | Warm-cached golden artifacts + cycling_downtown elevation fixture |
+| Earth Studio | Live CU KMZ import + keyframe apply + save ESP | Rehearsed CU; else open golden ESP; else cut to recording |
+| Interactive modification | Live patch + blend | Prerecorded modify beat |
+| Final video | Cool golden MP4 (and/or short live render) | Same MP4 from disk |
+| Validation | NemoClaw allowlisted approval | Local allowlist; show log/UI |
+
+ESP outranks a flaky live render. Cool video outranks a flaky live Decision run.
 
 ---
 
@@ -184,12 +213,26 @@ Auto approval
 
 Always prepare
 
-One prerecorded successful run
+One continuous screen recording of the successful judging run (including modify beat if claimed)
 
-One completed Earth Studio project
+One completed Earth Studio project (primary + Yosemite)
 
-One rendered MP4
+One rendered cool MP4 per scenario
 
-One architecture diagram
+One architecture diagram / closer slide
+
+Prepared Yosemite KMZ (no altitude required)
+
+Cached cycling_downtown elevation fixture
 
 Never rely on live internet.
+
+If CU flakes mid-judging: cut to recording without apology, keep talking track alignment.
+
+---
+
+# Operator script (Prompt 10)
+
+Use the timed checklist: `scripts/judging_1m30.md`  
+Backup media folder: `assets/recordings/`  
+Camera-only iterate: `uv run geowave retune <project> --dense --altitude-boost 5`

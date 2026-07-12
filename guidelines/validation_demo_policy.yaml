@@ -1,0 +1,34 @@
+# GeoWave Demo validation policy (NemoClaw-shaped, Docker-free)
+# Used when full OpenShell sandbox is unavailable (e.g. Windows Home without Docker).
+
+version: 1
+name: geowave_demo_allowlist
+mode: auto_approval
+
+# Deny-by-default for irreversible actions not listed below.
+default_irreversible: escalate
+
+allow:
+  - import_kmz
+  - project_open
+  - project_save
+  - studio_session_ensure
+  - my_maps_draw_route
+  - keyframe_upsert
+  - keyframe_upsert_batch
+  - execute_demo
+  - execute_lab
+  - network_research
+  - render_start
+  - export
+
+deny:
+  - delete_project
+  - overwrite_unrelated
+  - format_disk
+  - disable_security
+
+# Shown in judging logs / talk track
+sponsor_note: |
+  NVIDIA NemoClaw ValidationPort. Full OpenShell sandbox needs Docker/WSL.
+  This policy + optional NVIDIA inference demonstrates approve/reject without Docker.
