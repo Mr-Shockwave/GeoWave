@@ -18,6 +18,7 @@ uv sync --extra dev
 uv run geowave init --scenario cycling_downtown
 uv run geowave plan project/<your-project>          # live if OPENAI_API_KEY set
 uv run geowave plan project/<your-project> --fixture
+uv run geowave compile project/<your-project>       # recompile keyframes only
 uv run uvicorn geowave.api.app:app --reload
 uv run pytest
 ```

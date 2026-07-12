@@ -97,3 +97,5 @@ def test_plan_fixture_pipeline(tmp_path: Path) -> None:
     assert result.route_path.exists()
     assert result.elevation_path.exists()
     assert result.camera_path.exists()
+    assert result.keyframes_path.exists()
+    assert result.studio_ops_path.exists()

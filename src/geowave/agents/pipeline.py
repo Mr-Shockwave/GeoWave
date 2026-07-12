@@ -1,4 +1,4 @@
-"""Decision pipeline: Research → Route → Elevation → Camera."""
+"""Decision pipeline: Research → Route → Elevation → Camera → Keyframes."""
 
 from __future__ import annotations
 
@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from geowave.agents.camera import run_camera
+from geowave.agents.compile import run_compile
 from geowave.agents.research import run_research
 from geowave.agents.route import run_route
 from geowave.artifacts.store import ArtifactStore
@@ -13,7 +14,6 @@ from geowave.config import Settings, get_settings
 from geowave.elevation.service import build_elevation_profile
 from geowave.llm import LlmNotConfiguredError, build_llm
 from geowave.models.common import ArtifactKind
-from geowave.models.elevation import ElevationProfile
 from geowave.models.project import ProjectConfig
 from geowave.models.route import RouteArtifact
 
@@ -27,6 +27,8 @@ class PlanResult:
     route_path: Path
     elevation_path: Path
     camera_path: Path
+    keyframes_path: Path
+    studio_ops_path: Path
 
 
 def resolve_live(settings: Settings, *, force_fixture: bool = False, force_live: bool = False) -> bool:
@@ -99,6 +101,7 @@ def run_plan(
         use_live=live,
         golden_root=golden_root,
     )
+    keyframes_path, studio_ops_path = run_compile(project_dir, settings=settings)
     return PlanResult(
         project_dir=project_dir,
         live=live,
@@ -107,4 +110,6 @@ def run_plan(
         route_path=route_path,
         elevation_path=elevation_path,
         camera_path=camera_path,
+        keyframes_path=keyframes_path,
+        studio_ops_path=studio_ops_path,
     )

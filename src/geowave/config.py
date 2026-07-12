@@ -36,6 +36,9 @@ class Settings(BaseSettings):
     geowave_project_root: Path = Path("project")
     geowave_assets_root: Path = Path("assets/golden")
     min_clearance_m: float = 10.0
+    # Phase 1a default sparse; dense is supported for later smoother paths.
+    keyframe_density: str = "sparse"  # sparse | dense
+    keyframe_dense_interval_s: float = 0.5
 
     validation_preferred: ValidationPreferred = ValidationPreferred.NEMOCLAW
     nemoclaw_enabled: bool = True

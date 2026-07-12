@@ -66,7 +66,7 @@ def plan_cmd(
         help="Force live agents (requires OPENAI_API_KEY or HCOMPANY_BASE_URL)",
     ),
 ) -> None:
-    """Run Research → Route → Elevation → Camera. Live by default when LLM keys exist."""
+    """Research → Route → Elevation → Camera → Keyframes. Live by default when LLM keys exist."""
     from geowave.agents.pipeline import run_plan
 
     if fixture and live:
@@ -79,6 +79,21 @@ def plan_cmd(
     print(f"  route:      {result.route_path}")
     print(f"  elevation:  {result.elevation_path}")
     print(f"  camera:     {result.camera_path}")
+    print(f"  keyframes:  {result.keyframes_path}")
+    print(f"  studio_ops: {result.studio_ops_path}")
+
+
+@app.command("compile")
+def compile_cmd(
+    project: Path = typer.Argument(..., help="Path to project directory"),
+) -> None:
+    """Compile latest camera/route/elevation into keyframes.json + studio_ops."""
+    from geowave.agents.compile import run_compile
+
+    keyframes_path, ops_path = run_compile(project)
+    print("[green]Compile complete[/green]")
+    print(f"  keyframes:  {keyframes_path}")
+    print(f"  studio_ops: {ops_path}")
 
 
 @app.command("version")
