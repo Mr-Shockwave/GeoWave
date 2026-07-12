@@ -182,15 +182,21 @@ Reference articles
 
 Images
 
+Interactive modifications after first cut, e.g. “zoom faster in this section”
+
 Output:
 
-Google Earth Studio project
+Google Earth Studio project (primary — user-editable keyframes)
 
 or
 
 Automatically rendered animation
 
 depending on approval mode.
+
+Terrain elevation sampling (MapLibre-compatible DEM / equivalent) constrains camera altitude before keyframes are applied.
+
+Agent modifications patch a time window and blend forward so the remaining path reconnects smoothly.
 
 ---
 

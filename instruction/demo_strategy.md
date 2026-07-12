@@ -40,6 +40,8 @@ Artifacts appear
 
 Route generated
 
+Elevation profile sampled (terrain DEM)
+
 KMZ displayed
 
 ---
@@ -50,79 +52,65 @@ Camera Plan generated
 
 Shots displayed
 
-Review score shown
+Constraint check passes (or shows a blocked illegal skim)
 
 ---
 
 0:40
 
-H Company begins operating
-
-Earth Studio opens
-
-Timeline edits itself
-
-Keyframes appear
+H Company operates Google Earth Studio
 
 Imports KMZ
 
-Creates animation
+Writes keyframes
+
+Saves editable project
 
 ---
 
-1:10
+1:05
 
-Timeline review
-
-Score
-
-94
-
-Pass
+Timeline review score
 
 ---
 
-1:20
+1:15
 
-Render
+User modification
 
-Progress
+“Zoom faster into landfall”
+
+Agent patches window + blends forward
+
+Timeline updates smoothly into existing path
 
 ---
 
-1:30
+1:35
 
-Final video
+Optional short render / playback
+
+or show ESP as the deliverable
 
 ---
 
 1:45
 
-Memory update
-
-Guideline update proposal
-
-Review history
-
----
-
-1:55
-
-Final architecture slide
+Architecture slide
 
 Decision
 
 ↓
 
-Execution
+Terrain constraints
 
 ↓
 
-Evaluation
+Studio execution
 
 ↓
 
-Learning
+Interactive modify + blend
 
 ---
 
