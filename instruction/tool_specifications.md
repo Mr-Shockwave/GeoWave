@@ -1,6 +1,6 @@
 # Tool Specifications
 
-Version Phase 1
+Version: Phase 1 Demo-Safe
 
 ---
 
@@ -16,9 +16,9 @@ Agents think.
 
 Purpose
 
-Desktop interaction.
+Desktop interaction via Computer Use.
 
-Capabilities
+Phase 1 Demo capabilities
 
 Mouse
 
@@ -26,23 +26,45 @@ Keyboard
 
 Browser
 
-Google Earth Studio
+Google Earth Studio warm session
 
-Google Maps
+KMZ import (required judging beat)
 
-Google Earth Pro
+Open / play / scrub
 
-Rendering
+Save
 
-Import
+Optional render start
 
-Export
+Phase 1 Lab stretch
+
+Apply keyframes.json through the Earth Studio UI
 
 Limitations
 
 No planning
 
 No artistic reasoning
+
+Not the owner of research accuracy
+
+Not the primary smoothness strategy
+
+---
+
+# Keyframe Compiler
+
+Purpose
+
+Deterministic translation:
+
+camera_plan + route → keyframes.json
+
+Must handle KMZ paths without altitude (Yosemite backup).
+
+Altitude inference uses guidelines + terrain heuristics / elevation lookups when available.
+
+Phase 1: schema required; implementation attempted.
 
 ---
 
@@ -71,6 +93,8 @@ Distance
 Heading
 
 POI
+
+Optional elevation assists when available
 
 ---
 
@@ -124,6 +148,8 @@ No overwrite.
 
 Only new versions.
 
+Golden scenario assets live under versioned project / assets paths.
+
 ---
 
 # KMZ Parser
@@ -135,6 +161,8 @@ Import trails.
 Export routes.
 
 Validate geometry.
+
+Must accept missing altitude / elevation.
 
 ---
 
@@ -160,6 +188,10 @@ Purpose
 
 Validation.
 
+Implementation
+
+https://github.com/NVIDIA/NemoClaw
+
 Every irreversible action
 
 ↓
@@ -180,7 +212,11 @@ Reject
 
 ↓
 
-Retry
+Retry / escalate
+
+Phase 1 Demo: allowlist Auto Approval policy for judging.
+
+Phase 1 requires real integration (main sponsor), not a stub-only story.
 
 ---
 

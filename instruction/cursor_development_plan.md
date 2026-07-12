@@ -1,5 +1,9 @@
 # Cursor Development Plan
 
+Version: Phase 1 Demo-Safe MVP
+
+Budget: 13 Hours
+
 ---
 
 # Philosophy
@@ -10,9 +14,11 @@ Each prompt implements exactly one subsystem.
 
 Every subsystem must be tested before continuing.
 
+Risk-first: golden pack and CU rehearsal before open-world polish.
+
 ---
 
-Prompt 1
+Prompt 1 — ~0.75h
 
 Repository
 
@@ -20,139 +26,101 @@ Schemas
 
 Artifacts
 
-Tests
-
----
-
-Prompt 2
-
 Project initialization
 
-Configuration
+Golden asset folder layout
 
-Settings
+Tests for artifact IO
 
 ---
 
-Prompt 3
+Prompt 2 — ~1.5h
+
+Golden scenario pack
+
+Primary (Hurricane Milton)
+
+Backup (Yosemite wingsuit Clouds Rest → Tunnel View)
+
+Prepared KMZ (no altitude)
+
+camera_plan, earthstudio project, MP4, expected reviews
+
+---
+
+Prompt 3 — ~2.0h
 
 Research Agent
 
-Google Search
-
-Google Maps
-
-Research Report
-
----
-
-Prompt 4
-
 Route Planner
-
-KMZ
-
-Parser
-
-Route metadata
-
----
-
-Prompt 5
 
 Camera Planner
 
-Shot generation
+Google Search / Maps tools as needed
 
-Movement selection
+Live-capable artifact generation
 
-Camera Plan
+Yosemite may consume prepared KMZ
 
 ---
 
-Prompt 6
+Prompt 4 — ~1.5h
+
+Keyframe Compiler
+
+Schema: keyframes.json
+
+Best-effort implementation
+
+Altitude inference when KMZ lacks elevation
+
+Unit tests against golden camera_plan
+
+---
+
+Prompt 5 — ~2.5h
 
 Desktop Operator
 
-H Company
+H Company Computer Use
 
-Browser
+Warm-session runbook
 
-Earth Studio
+Required: KMZ import, open/play, save
 
-Project creation
+Lab attempt: apply keyframes.json
+
+Do not block Demo Done on full keyframe CU
 
 ---
 
-Prompt 7
+Prompt 6 — ~1.5h
+
+NemoClaw Validation Agent
+
+Integrate https://github.com/NVIDIA/NemoClaw
+
+Demo allowlist Auto Approval
+
+Orchestrator invokes validation on irreversible actions
+
+UI/log proof for judging
+
+---
+
+Prompt 7 — ~1.0h
 
 Timeline Reviewer
 
-Rubrics
-
-Scores
-
-Retry
-
----
-
-Prompt 8
-
-Render
-
-MP4
-
-Logs
-
----
-
-Prompt 9
-
 Video Reviewer
 
-Frame review
+Soft gates for Demo mode
 
-Motion review
-
-Export review
+Best-of / retry for Lab mode
 
 ---
 
-Prompt 10
-
-Memory
-
-Project memory
-
-User memory
-
-Global memory
-
----
-
-Prompt 11
-
-Guidelines
-
-Preferences
-
-Update policy
-
----
-
-Prompt 12
-
-NemoClaw
-
-Validation
-
-Approval
-
-Auto Approval
-
----
-
-Prompt 13
+Prompt 8 — ~1.5h
 
 Frontend
 
@@ -160,36 +128,64 @@ Project page
 
 Review page
 
-Settings
+Settings (Demo / Lab / Product)
+
+Live status, artifact viewer, NemoClaw + CU indicators
+
+Keep cool and structured; cut Settings depth if timebox slips
 
 ---
 
-Prompt 14
+Prompt 9 — ~0.75h
 
-Integration
+Orchestrator integration
 
-End-to-end workflow
+End-to-end Demo mode run
 
----
-
-Prompt 15
-
-Testing
-
-Regression
-
-Benchmark examples
-
----
-
-Prompt 16
-
-Demo
-
-Polish
+Mode switch
 
 Logging
 
-Performance
+---
 
-Error handling
+Prompt 10 — ~0.5h
+
+Judging dry run
+
+1:30 script
+
+Backup recording
+
+Error handling polish
+
+---
+
+# Stretch (only after Demo Done)
+
+Prompt S1
+
+Product brief export (Research + KMZ + Camera Plan pack)
+
+Prompt S2
+
+Memory Manager scaffold
+
+Prompt S3
+
+Guideline Manager scaffold
+
+Prompt S4
+
+Lab: CU keyframe apply reliability improvements
+
+---
+
+# Prompt Rules
+
+One subsystem per prompt
+
+Write acceptance checks into the prompt
+
+Prefer golden fixtures over live network in tests
+
+Never spend Demo budget on Phase 2 scope (Premiere, Gradium, open-world exact geolocation)

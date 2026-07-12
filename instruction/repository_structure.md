@@ -1,48 +1,62 @@
 # Repository Structure
 
-Version: Phase 1
+Version: Phase 1 Demo-Safe
 
 ---
 
 ```
 geostory-agent/
 
-docs/
+    docs/
 
-schemas/
+    instruction/
 
-prompts/
+    schemas/
 
-frontend/
+    prompts/
 
-backend/
+    frontend/
 
-agents/
+    backend/
 
-orchestrator/
+    agents/
 
-tools/
+    orchestrator/
 
-memory/
+    tools/
 
-guidelines/
+    memory/
 
-project/
+    guidelines/
 
-tests/
+    project/
 
-scripts/
+    assets/
 
-assets/
+        golden/
+
+            primary/
+
+            yosemite_backup/
+
+    tests/
+
+    scripts/
 ```
 
 ---
 
 # docs/
 
-Architecture.
+Architecture notes for humans.
 
 Never contains executable code.
+
+---
+
+# instruction/
+
+Canonical Phase 1 / Phase 2 instruction markdown (this folder).
 
 ---
 
@@ -53,6 +67,8 @@ Project-wide schemas.
 Examples
 
 camera_plan.yaml
+
+keyframes.schema.json
 
 review.schema.yaml
 
@@ -91,6 +107,8 @@ route/
 
 camera/
 
+keyframe_compiler/
+
 desktop/
 
 timeline_review/
@@ -100,6 +118,8 @@ video_review/
 memory/
 
 guideline/
+
+validation/
 ```
 
 ---
@@ -114,7 +134,7 @@ Google Search
 
 Google Maps
 
-Google Earth Studio
+Google Earth Studio helpers
 
 Earth Pro
 
@@ -125,6 +145,10 @@ Render
 KMZ parser
 
 Video parser
+
+H Company Computer Use client
+
+NemoClaw client (https://github.com/NVIDIA/NemoClaw)
 
 ---
 
@@ -139,6 +163,8 @@ Workflow engine
 Retry manager
 
 Validation manager
+
+Mode manager (Demo / Lab / Product)
 
 Artifact dispatcher
 
@@ -170,6 +196,20 @@ memory/
 
 ---
 
+# assets/golden/
+
+Prepared judging packs.
+
+primary/
+
+research, route/KMZ, camera_plan, earthstudio, mp4, expected reviews
+
+yosemite_backup/
+
+KMZ without altitude, camera_plan, earthstudio, mp4, expected reviews
+
+---
+
 # Artifacts
 
 ```
@@ -179,6 +219,8 @@ routes/
 
 camera/
 
+keyframes/
+
 earthstudio/
 
 timeline_review/
@@ -186,7 +228,6 @@ timeline_review/
 video_review/
 
 render/
-
 ```
 
 Everything is versioned.
@@ -205,6 +246,8 @@ User Memory
 
 Global Memory
 
+Phase 1 scaffold acceptable.
+
 ---
 
 # Guidelines
@@ -219,6 +262,8 @@ Scoring Rubrics
 
 Safety Rules
 
+Demo NemoClaw allowlist notes
+
 ---
 
 # Tests
@@ -229,14 +274,16 @@ Regression suite.
 
 Golden outputs.
 
+CU warm-session smoke tests.
+
+NemoClaw allowlist smoke tests.
+
 ---
 
-# Assets
+# Scripts
 
-Reference videos.
+Judging dry-run helpers
 
-Reference images.
+Warm Earth Studio session checklist
 
-Example KMZ.
-
-Example projects.
+Backup recording checklist

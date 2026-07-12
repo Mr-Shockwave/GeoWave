@@ -1,8 +1,10 @@
 # Demo Strategy
 
-Hackathon
+Hackathon Judging
 
-2 Minutes
+~1 Minute 30 Seconds
+
+(Public demo may differ; this doc is the Phase 1 judging script.)
 
 ---
 
@@ -14,115 +16,103 @@ Show the magic first.
 
 Explain later.
 
+Priority when time is short:
+
+1. Cool final video
+2. Visible H Company Earth Studio control (KMZ import)
+3. Live research / route / camera
+4. NemoClaw validation flash
+5. Architecture closer
+
 ---
 
-# Demo Flow
+# Scenarios
+
+## Primary
+
+Hurricane Milton (locked golden pack)
+
+## Backup
+
+Yosemite wingsuit
+
+Clouds Rest Peak → Tunnel View (Yosemite Valley entrance)
+
+Prepared KMZ path **without altitude**
+
+Camera plan / Keyframe Compiler infers altitude
+
+Never rely on live internet for backup.
+
+---
+
+# Judging Flow (~1:30)
 
 0:00
 
-User enters
-
-"Hurricane Milton"
+User enters primary prompt (or one-click golden run)
 
 ---
 
 0:10
 
-Research starts
+Research / route / camera artifacts appear
 
-Coordinates appear
+Prefer live Decision agents
 
-Artifacts appear
+Warm-cache is acceptable if live fails; do not stall
 
 ---
 
-0:20
+0:25
 
-Route generated
+NemoClaw gate lights up (Auto Approval allowlist)
 
-KMZ displayed
+Irreversible action approved (import / open project)
 
 ---
 
 0:30
 
-Camera Plan generated
-
-Shots displayed
-
-Review score shown
-
----
-
-0:40
-
-H Company begins operating
-
-Earth Studio opens
-
-Timeline edits itself
-
-Keyframes appear
+H Company begins operating (warm Earth Studio)
 
 Imports KMZ
 
-Creates animation
+Project / timeline visible
+
+Playback or scrub so judges see motion
 
 ---
 
-1:10
+1:00
 
-Timeline review
+Review scores shown (soft / expected golden scores OK)
 
-Score
+---
 
-94
+1:05
 
-Pass
+Final cool MP4 plays
+
+Pre-rendered golden MP4 is allowed and preferred for reliability
+
+Live render is a bonus only if already warm
 
 ---
 
 1:20
 
-Render
+One-line architecture
 
-Progress
+Decision → Execution → Evaluation → Validation
+
+Point at artifacts + H Company + NemoClaw
 
 ---
 
 1:30
 
-Final video
-
----
-
-1:45
-
-Memory update
-
-Guideline update proposal
-
-Review history
-
----
-
-1:55
-
-Final architecture slide
-
-Decision
-
-↓
-
-Execution
-
-↓
-
-Evaluation
-
-↓
-
-Learning
+Stop cleanly
 
 ---
 
@@ -130,53 +120,44 @@ Learning
 
 Technicality
 
-Autonomous desktop operation
+Autonomous desktop operation (H Company)
 
 Artifact-driven architecture
 
-Self-review loop
+NemoClaw validation / Auto Approval
 
-Memory
-
-Validation
-
----
+Self-review rubrics (even with soft demo gates)
 
 Creativity
 
 AI cinematographer
 
-Instead of
-
-Animation generator
-
----
+Not merely an animation generator
 
 Usefulness
 
-Content creators
+Teachers, journalists, researchers, travel creators
 
-Teachers
-
-Journalists
-
-Researchers
-
-Travel creators
-
----
+Geographic story briefs + Earth Studio operation
 
 Track Alignment
 
-H Company
+H Company — desktop operation / KMZ import
 
-Desktop operation
+NemoClaw — validation (real integration from https://github.com/NVIDIA/NemoClaw)
 
-NemoClaw
+---
 
-Validation
+# Live vs Guaranteed
 
-Auto approval
+| Beat | Prefer | Guaranteed fallback |
+|------|--------|---------------------|
+| Research / route / camera | Live agents | Warm-cached golden artifacts |
+| Earth Studio | Live CU KMZ import + play | Rehearsed CU; else cut to recording of same beat |
+| Final video | Cool golden MP4 | Same file from disk |
+| NemoClaw | Real allowlisted approval | Preconfigured demo policy; show log/UI |
+
+Cool video outranks a flaky live Decision run.
 
 ---
 
@@ -184,12 +165,16 @@ Auto approval
 
 Always prepare
 
-One prerecorded successful run
+One continuous screen recording of the successful judging run
 
-One completed Earth Studio project
+One completed Earth Studio project (primary + Yosemite)
 
-One rendered MP4
+One rendered cool MP4 per scenario
 
-One architecture diagram
+One architecture diagram / closer slide
+
+Prepared Yosemite KMZ (no altitude required)
 
 Never rely on live internet.
+
+If CU flakes mid-judging: cut to recording without apology, keep talking track alignment.

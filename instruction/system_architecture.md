@@ -1,6 +1,6 @@
 # System Architecture
 
-Version: Phase 1 MVP
+Version: Phase 1 Demo-Safe MVP
 
 ---
 
@@ -26,28 +26,26 @@ Route Planner
     │
 Camera Planner
     │
+Keyframe Compiler
+    │
 Desktop Operator (H Company)
     │
 Timeline Reviewer
     │
-Desktop Operator
+(Lab retry loop optional)
     │
-Timeline Reviewer
-    │
-...
-    │
-Render
+Render / Present MP4
     │
 Video Reviewer
     │
-Memory Update
+Memory Update (scaffold)
 ```
+
+NemoClaw validation is invoked by the Orchestrator on irreversible actions.
 
 ---
 
 # Three System Layers
-
-The project follows three logical layers.
 
 ## Layer 1 — Decision
 
@@ -60,6 +58,7 @@ Examples:
 - deciding camera language
 - planning route
 - generating animation plan
+- compiling keyframe tables (deterministic)
 
 Decision agents NEVER operate software.
 
@@ -72,16 +71,17 @@ Responsible for operating software.
 Examples:
 
 - browser interaction
-- Google Maps
 - Google Earth Studio
-- Google Earth Pro
 - importing KML/KMZ
-- moving keyframes
-- rendering
+- playing / scrubbing timeline
+- saving projects
+- rendering (when attempted)
 
 Execution agents NEVER decide artistic direction.
 
 Execution is primarily handled by H Company Computer Use Agent.
+
+Phase 1 Demo mode keeps CU short and rehearsed.
 
 ---
 
@@ -92,12 +92,44 @@ Responsible for quality assurance.
 Examples:
 
 - timeline inspection
-- camera smoothness
+- camera smoothness expectations
 - target visibility
 - motion score
 - retry recommendation
 
 Evaluation never performs software operations.
+
+---
+
+# Phase 1 Modes
+
+## Demo mode
+
+Guaranteed judging path.
+
+Golden artifacts + cool MP4 allowed.
+
+CU: KMZ import + play on warm session.
+
+NemoClaw: demo allowlist Auto Approval.
+
+Soft review gates.
+
+## Lab mode
+
+Attempt compiler → CU keyframe apply.
+
+Retries OK.
+
+Failures do not block Demo Done.
+
+## Product mode
+
+If Demo Done early: export human brief
+
+Research + KMZ + Camera Plan
+
+CU optional.
 
 ---
 
@@ -112,8 +144,9 @@ Responsibilities:
 - manage execution order
 - maintain project state
 - dispatch artifacts
-- retry failed stages
+- retry failed stages (Lab)
 - coordinate review
+- select Demo / Lab / Product behavior
 - invoke NemoClaw validation
 
 ---
@@ -134,6 +167,10 @@ Route Planner
 
 Camera Planner
 
+↓
+
+Keyframe Compiler
+
 ---
 
 ## Execution Agent
@@ -142,14 +179,17 @@ Desktop Operator
 
 Implemented through H Company Computer Use.
 
-Capabilities:
+Phase 1 capabilities (Demo):
 
-- Browser control
-- Google Earth Studio
-- Google Maps
-- Google Earth Pro
-- File operations
-- Rendering
+- Browser / Earth Studio focus
+- KMZ import
+- Open / play prepared or generated project
+- Save
+- Optional render start
+
+Phase 1 Lab stretch:
+
+- Apply keyframes.json via UI
 
 ---
 
@@ -159,9 +199,19 @@ Timeline Reviewer
 
 Video Reviewer
 
-Memory Manager
+Memory Manager (scaffold)
 
-Guideline Manager
+Guideline Manager (scaffold)
+
+---
+
+## Validation Agent
+
+NVIDIA NemoClaw
+
+https://github.com/NVIDIA/NemoClaw
+
+Required in Phase 1 (main sponsor).
 
 ---
 
@@ -195,11 +245,15 @@ Overwrite project
 
 Delete project
 
+Import KMZ
+
 Export render
 
 Auto Approval
 
 Policy checks
+
+Demo judging uses an allowlist policy so the run does not stall.
 
 ---
 
@@ -213,67 +267,52 @@ Voice interaction only.
 
 # Retry Loop
 
-Every execution stage follows the same lifecycle.
+Lab / full autonomy path:
 
 ```
 Decision
-
 ↓
-
 Execution
-
 ↓
-
 Evaluation
-
 ↓
-
 Pass ?
-
 ↓
-
 Yes → Continue
-
 No
-
 ↓
-
-Retry
-
+Retry (best-of / revise plan)
 ↓
-
-Evaluation
-
-↓
-
-...
-
-↓
-
 Max Retry
-
 ↓
-
-Human Review
+Human Review or present best artifact
 ```
+
+Demo mode:
+
+Do not deadlock on score thresholds.
+
+Prefer presenting the cool golden MP4.
 
 ---
 
 # Retry Policy
 
-Default maximum retries:
+Default maximum retries (Lab):
 
 3
 
-After 3 failures
+After budget exhausted:
 
 ↓
 
-Human review
+Present best artifact
 
 or
 
-Project stop
+Human review
+
+Demo mode does not require exhausting retries on stage.
 
 ---
 
@@ -281,13 +320,13 @@ Project stop
 
 Auto Approval
 
-Default
+Default for Demo (allowlisted)
 
-Review score determines continuation.
+Review scores inform presentation; they do not hard-block Demo Done.
 
 Manual Review
 
-Human approval required after each completed stage.
+Human approval required after selected stages.
 
 ---
 
@@ -311,13 +350,25 @@ Generate a new artifact version.
 
 Phase 1
 
-Google Earth Studio
+Google Earth Studio (narrow CU)
 
-Google Maps
+Google Maps / Search (Decision)
 
-Google Earth Pro
+Golden scenarios + soft gates
+
+Real NemoClaw integration
+
+Cool structured frontend
 
 Phase 2
+
+Open-world exact geolocation rigor
+
+Full CU keyframing + smoothness fine-tuning
+
+Hard autonomous quality gates
+
+Cold-session reliability
 
 Premiere
 
@@ -349,4 +400,10 @@ Evaluate
 
 Improve
 
-Everything in the repository follows this rule.
+Demo mode adds:
+
+Guarantee the show
+
+↓
+
+Then push Lab reliability

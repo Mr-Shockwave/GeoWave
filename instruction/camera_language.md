@@ -1,16 +1,18 @@
 # Camera Language
 
-Version: Phase 1
+Version: Phase 1 Demo-Safe
 
 ---
 
 # Philosophy
 
-The Camera Planner is NOT generating keyframes.
+The Camera Planner is NOT generating Earth Studio UI keyframes.
 
 It is generating cinematic intent.
 
-Desktop execution translates intent into Earth Studio.
+The Keyframe Compiler turns intent into keyframes.json.
+
+Desktop execution applies intent / keyframes into Earth Studio.
 
 ---
 
@@ -104,9 +106,19 @@ Race
 
 Trail explanation
 
+Wingsuit / descent paths
+
 Requires
 
-Valid KML/KMZ
+Valid KML/KMZ path geometry
+
+Altitude on the KMZ is optional in Phase 1.
+
+If elevation is missing (Yosemite backup):
+
+↓
+
+Keyframe Compiler infers altitude from guidelines + terrain heuristics
 
 ---
 
@@ -154,6 +166,8 @@ Overview shots
 
 3–6 seconds
 
+Judging total runtime should fit the cool final MP4 (typically under ~60–75s of picture for a 1:30 talk track).
+
 ---
 
 # Transition Rules
@@ -192,6 +206,22 @@ Why?
 
 ---
 
+# Phase 1 Scenario Notes
+
+Primary golden scenario
+
+Use prepared camera_plan that matches the cool MP4.
+
+Yosemite backup
+
+Follow Trail from Clouds Rest toward Tunnel View
+
+No path altitude in KMZ
+
+Emphasize descent / valley reveal without claiming survey-grade elevations
+
+---
+
 # Phase 2
 
 Storyboards
@@ -202,4 +232,6 @@ Camera rhythm
 
 Director mode
 
-Automatic scene generation
+CU-assisted smoothness fine-tuning
+
+Hard autonomy quality loops

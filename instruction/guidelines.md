@@ -1,6 +1,6 @@
 # Guideline System
 
-Version: Phase 1
+Version: Phase 1 Demo-Safe
 
 ---
 
@@ -62,6 +62,8 @@ Avoid camera clipping.
 
 Avoid excessive zoom speed.
 
+When KMZ lacks altitude, infer conservative clearances above terrain; do not claim survey precision.
+
 ---
 
 # User Preferences
@@ -88,6 +90,8 @@ News style
 
 Documentary style
 
+Wingsuit / descent style
+
 ---
 
 # Project Overrides
@@ -102,6 +106,8 @@ Examples
 
 "15 second animation"
 
+"Demo mode: present golden MP4"
+
 These override every other preference.
 
 ---
@@ -115,6 +121,8 @@ Memory proposes changes.
 Guideline Manager reviews.
 
 Human approval required.
+
+Phase 1 may ship read-only guidelines; live update loop is not required for Demo Done.
 
 ---
 
@@ -140,11 +148,13 @@ Safety
 
 Performance
 
+Demo policy
+
 ---
 
 # AI Constraints
 
-Maximum retries
+Maximum retries (Lab)
 
 3
 
@@ -152,13 +162,17 @@ Maximum render retries
 
 2
 
-Maximum review loops
+Maximum review loops (Lab)
 
 3
 
-Maximum planning loops
+Maximum planning loops (Lab)
 
 3
+
+Demo mode
+
+Do not exhaust retries during judging.
 
 ---
 
@@ -180,6 +194,8 @@ If estimated cost exceeds threshold
 
 Human approval required
 
+Demo allowlist should pre-approve expected judging actions to avoid mid-run stalls.
+
 ---
 
 # Phase 2
@@ -191,3 +207,5 @@ Project templates
 Organization guidelines
 
 Shared guideline libraries
+
+Hard autonomy thresholds when CU reliability is earned

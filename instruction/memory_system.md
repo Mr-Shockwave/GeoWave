@@ -1,6 +1,6 @@
 # Memory System
 
-Version Phase 1
+Version: Phase 1 Demo-Safe
 
 ---
 
@@ -9,6 +9,10 @@ Version Phase 1
 Memory is NOT chat history.
 
 Memory improves future projects.
+
+Phase 1 may ship a scaffold only.
+
+Live memory learning is NOT required for Demo Done.
 
 ---
 
@@ -42,11 +46,17 @@ Routes
 
 Camera plans
 
+Keyframes
+
 Reviews
 
 Failures
 
 Successful retries
+
+CU execution notes
+
+NemoClaw decisions
 
 Deleted after archival period if configured.
 
@@ -76,6 +86,8 @@ Preferred duration
 
 Updated only after successful projects.
 
+Phase 1: optional.
+
 ---
 
 # Global Memory
@@ -100,7 +112,11 @@ Common mistakes
 
 Earth Studio limitations
 
+Altitude inference heuristics for elevation-null KMZ
+
 Never stores user information.
+
+Phase 1: seed with static notes from golden runs OK.
 
 ---
 
@@ -109,6 +125,8 @@ Never stores user information.
 Only after project completion.
 
 Never update memory during execution.
+
+Demo judging should not block on memory writes.
 
 ---
 
@@ -202,6 +220,8 @@ Guideline Update
 
 Future Projects
 
+Phase 1 Demo path may stop after Review + Logs.
+
 ---
 
 # Phase 2
@@ -217,3 +237,5 @@ Cross-project retrieval
 Multi-user knowledge
 
 Automatic guideline generation
+
+Live learning as a first-class dependency

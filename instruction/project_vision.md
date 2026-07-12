@@ -1,6 +1,6 @@
 # GeoStory Agent
 
-Version: MVP v1
+Version: MVP v1 Demo-Safe
 
 Status: Phase 1
 
@@ -72,13 +72,13 @@ Human review mode
 
 Manual editing
 
-The project should never depend on autonomous execution.
+Demo mode must never depend on flaky live execution alone.
 
 ---
 
 ## 4. Continuous Improvement
 
-The system continuously accumulates:
+The system accumulates:
 
 Project memory
 
@@ -87,6 +87,8 @@ Global guideline updates
 User preferences
 
 Each layer is isolated.
+
+Phase 1 may scaffold memory; live learning is not required for Demo Done.
 
 ---
 
@@ -98,19 +100,18 @@ Responsible for desktop interaction.
 
 It controls browser applications and desktop applications through Computer Use.
 
-Responsibilities include:
+Phase 1 judging responsibilities:
 
-- operating Google Earth Studio
-
+- operating Google Earth Studio on a warm session
 - importing KMZ
+- opening / playing prepared or generated projects
+- saving when required
 
-- modifying keyframes
+Phase 2 responsibilities:
 
-- exporting projects
-
-- rendering
-
-- operating browser pages
+- full keyframe authorship from plans
+- smoothness fine-tuning in the UI
+- cold-session reliability
 
 H Company never determines cinematic language.
 
@@ -122,13 +123,19 @@ It only executes.
 
 Responsible for validation.
 
+Phase 1 requires a **real** integration with the upstream project:
+
+https://github.com/NVIDIA/NemoClaw
+
 Every irreversible action passes through validation.
 
 Examples:
 
-Generate route
+Generate project
 
 Overwrite project
+
+Import into Earth Studio
 
 Render
 
@@ -138,7 +145,7 @@ Delete
 
 Network access
 
-Auto Approval enables policy-based approval.
+Auto Approval enables policy-based approval (demo allowlist for judging).
 
 Manual mode pauses for user confirmation.
 
@@ -158,45 +165,43 @@ Interactive directing.
 
 # Phase 1 Goal
 
+Ship a demo-safe judging experience (~1:30) that is still cool and useful.
+
 Input:
 
-Natural language location request
+Locked golden scenarios
 
-or
+Primary: Hurricane Milton (or chosen primary event)
 
-Multiple locations
+Backup: Yosemite wingsuit Clouds Rest → Tunnel View (KMZ without altitude)
 
-or
-
-KML/KMZ trail
-
-Optional:
-
-Desired animation duration
-
-Desired camera functions
-
-Reference videos
-
-Reference articles
-
-Images
+Optional lab: natural language / arbitrary KMZ
 
 Output:
 
-Google Earth Studio project
+Cool final MP4 (pre-rendered golden allowed in Demo mode)
 
-or
+Visible artifact spine
 
-Automatically rendered animation
+H Company KMZ import beat
 
-depending on approval mode.
+NemoClaw approval beat
+
+Optional Product mode: Research + KMZ + Camera Plan brief
 
 ---
 
-# Non Goals
+# Non Goals (Phase 1)
 
-Phase 1 intentionally excludes:
+Phase 1 intentionally excludes or defers:
+
+Open-world exact disaster-footprint geolocation as a hard requirement
+
+Full CU keyframe artistry and smoothness fine-tuning as the quality path
+
+Hard score ≥90 deadlock before export
+
+Cold Google login + cold render as the only judging path
 
 Premiere
 
@@ -212,38 +217,32 @@ Complex storyboard generation
 
 Multi-scene documentaries
 
-These belong to later phases.
+Gradium voice directing
+
+These belong to Phase 2 (or later).
 
 ---
 
 # Success Criteria
 
-The MVP succeeds if it can autonomously:
+## Demo Done
 
-Research
+Judges see:
 
-↓
+Research / plan artifacts (live preferred)
 
-Generate route
+H Company import KMZ and Earth Studio motion
 
-↓
+NemoClaw validation
 
-Generate camera plan
+Cool final animation
 
-↓
+Without requiring perfect open-world autonomy.
 
-Operate Google Earth Studio
+## Lab Done
 
-↓
+Compiler → CU apply attempted with measurable success rate.
 
-Review timeline
+## Product Done
 
-↓
-
-Iterate
-
-↓
-
-Produce a smooth animation
-
-without manual software operation.
+Human-usable geographic cinematography brief export.

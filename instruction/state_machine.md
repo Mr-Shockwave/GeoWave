@@ -1,10 +1,12 @@
 # Orchestrator State Machine
 
-Version: Phase 1
+Version: Phase 1 Demo-Safe
 
 ---
 
 Every project follows the same deterministic state machine.
+
+Demo mode may skip or soften some review hard-stops.
 
 ```
 Created
@@ -35,6 +37,10 @@ Camera Review
 
 ↓
 
+Keyframe Compile
+
+↓
+
 Desktop Execution
 
 ↓
@@ -43,15 +49,15 @@ Timeline Review
 
 ↓
 
-Iteration
+Iteration (Lab)
 
 ↓
 
-Timeline Approved
+Timeline Approved / Demo Present
 
 ↓
 
-Render
+Render or Present Golden MP4
 
 ↓
 
@@ -74,6 +80,10 @@ Create project folder.
 
 Initialize artifacts.
 
+Select mode: Demo / Lab / Product.
+
+Select scenario: primary / yosemite_backup / lab.
+
 ---
 
 ## Research
@@ -94,6 +104,8 @@ Output
 
 research.md
 
+Demo may load golden research if live research fails or is timeboxed.
+
 ---
 
 ## Research Review
@@ -105,6 +117,8 @@ Location correctness
 Coordinate confidence
 
 Missing references
+
+Soft in Demo mode.
 
 ---
 
@@ -118,11 +132,15 @@ KMZ
 
 Camera targets
 
+or load prepared KMZ (Yosemite)
+
 Output
 
 route.kmz
 
 route.json
+
+Altitude may be absent.
 
 ---
 
@@ -137,6 +155,8 @@ Continuity
 Distance
 
 Camera feasibility
+
+Soft in Demo mode.
 
 ---
 
@@ -172,21 +192,33 @@ Motion continuity
 
 Expected smoothness
 
+Soft in Demo mode.
+
+---
+
+## Keyframe Compile
+
+Produce keyframes.json
+
+Infer altitude when KMZ lacks elevation
+
+Demo may still proceed with golden Earth Studio project if compile is incomplete.
+
 ---
 
 ## Desktop Execution
 
 H Company executes
 
-Google Earth Studio
+Google Earth Studio (warm session)
 
-Imports
+Imports KMZ (required judging beat)
 
-Keyframes
+Opens / plays project
 
-Animation
+Optional: apply keyframes (Lab)
 
-Timeline
+Optional: save / start render
 
 ---
 
@@ -210,15 +242,19 @@ Frame continuity
 
 Review Score
 
+Demo: present scores; do not hard-fail the show.
+
 ---
 
 ## Iteration
 
-If score below threshold
+Lab only by default
+
+If score below Lab threshold
 
 ↓
 
-Modify camera plan
+Modify camera plan / recompile
 
 ↓
 
@@ -226,19 +262,21 @@ Repeat execution
 
 ---
 
-## Timeline Approved
+## Timeline Approved / Demo Present
 
-Proceed to rendering.
+Lab: proceed to rendering when soft/lab threshold met or best-of chosen.
+
+Demo: proceed to present cool MP4 (golden allowed).
 
 ---
 
-## Render
+## Render or Present Golden MP4
 
-Produce final video.
+Demo: play pre-rendered cool MP4 unless a warm render is already ready.
 
-Only in Auto Approval mode.
+Lab / Auto Approval: attempt real render when reliable.
 
-Manual mode exports project only.
+Manual mode may export project only.
 
 ---
 
@@ -254,17 +292,19 @@ Visual correctness
 
 Final score
 
+Demo may annotate golden MP4 scores for UI.
+
 ---
 
 ## Completed
 
 Update
 
-Project Memory
+Project Memory (if scaffold enabled)
 
-User Memory
+User Memory (optional)
 
-Guidelines
+Guidelines (optional)
 
 Logs
 
@@ -278,15 +318,17 @@ FAILED
 
 Reasons
 
-Exceeded retries
+Exceeded retries (Lab)
 
 Tool failure
 
 Missing resource
 
-Validation rejected
+Validation rejected (non-allowlisted)
 
 Human cancellation
+
+Demo mode should prefer PAUSE + fallback artifact over FAILED when possible.
 
 ---
 
@@ -300,39 +342,45 @@ Resume continues from current state.
 
 # Auto Approval
 
-Default
+Demo default
+
+```
+Irreversible action
+↓
+NemoClaw allowlist policy
+↓
+Approve
+↓
+Continue
+```
+
+Lab / product quality path
 
 ```
 Review Score
-
 ↓
-
-Threshold Met
-
+Soft threshold met
 ↓
-
 Continue
-
 Else
-
 ↓
-
-Retry
-
+Retry / best-of
 Else
-
 ↓
-
-Human Review
+Human Review or present best
 ```
 
 ---
 
 # Maximum Retry
 
-Default
+Lab default
 
 3
+
+Demo
+
+Do not burn judging time on retries.
 
 Future
 

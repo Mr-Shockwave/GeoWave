@@ -1,6 +1,6 @@
 # Frontend Specification
 
-Version: Phase 1
+Version: Phase 1 Demo-Safe
 
 ---
 
@@ -9,6 +9,10 @@ Version: Phase 1
 The frontend visualizes execution.
 
 It is NOT the intelligence.
+
+Phase 1 keeps a cool, structured UI so judges can follow the spine in ~1:30 without reading a terminal.
+
+If the timebox slips after Demo CU + NemoClaw are solid, cut Settings depth first — do not cut Project live status.
 
 ---
 
@@ -26,7 +30,9 @@ Settings
 
 Displays
 
-User request
+User request / scenario
+
+Mode badge: Demo / Lab / Product
 
 Current stage
 
@@ -38,7 +44,15 @@ Current scores
 
 Timeline progress
 
+H Company status
+
+NemoClaw approval status
+
 Buttons
+
+Run golden primary
+
+Run Yosemite backup
 
 Pause
 
@@ -46,7 +60,7 @@ Resume
 
 Cancel
 
-Export
+Export brief (Product)
 
 ---
 
@@ -60,13 +74,15 @@ Video score
 
 Individual rubric scores
 
-Retry history
+Retry history (Lab)
 
 Detected issues
 
 Suggested improvements
 
-Approval state
+Approval state (NemoClaw)
+
+Soft-gate / Demo present indicator
 
 ---
 
@@ -74,21 +90,23 @@ Approval state
 
 Contains
 
-General preferences
-
-Camera preferences
-
-Universal guideline viewer
-
-User preference viewer
-
-Memory viewer
+Mode: Demo / Lab / Product
 
 Auto Approval
+
+NemoClaw policy profile (demo allowlist vs strict)
 
 Retry limits
 
 Rendering settings
+
+Camera preferences (lightweight)
+
+Guideline viewer (read-only OK)
+
+Memory viewer optional
+
+Cut advanced editors if under time pressure.
 
 ---
 
@@ -100,15 +118,17 @@ Examples
 
 Research
 
-Route
+Route / KMZ
 
 Camera Plan
+
+keyframes.json
 
 Review
 
 Logs
 
-Memory
+Golden MP4
 
 ---
 
@@ -125,6 +145,10 @@ Current tool
 Progress
 
 Estimated completion
+
+CU action currently attempted (e.g. Import KMZ)
+
+Last NemoClaw decision
 
 ---
 
@@ -154,7 +178,7 @@ Overall
 
 92
 
-PASS
+PASS (Lab) / PRESENT (Demo)
 
 ---
 
@@ -162,7 +186,7 @@ PASS
 
 Green
 
-Enabled
+Enabled / allowlisted approve
 
 Blue
 
@@ -170,7 +194,21 @@ Waiting Review
 
 Red
 
-Paused
+Paused / rejected
+
+---
+
+# Visual Direction (Phase 1)
+
+One clear composition for the Project page
+
+Brand / product name readable as a hero signal on first load
+
+Artifact stream + live stage as the main visual anchor
+
+Avoid dashboard clutter: no stat-strip overload in the first viewport
+
+Motion: stage transitions, artifact appear, approval flash (2–3 intentional motions)
 
 ---
 

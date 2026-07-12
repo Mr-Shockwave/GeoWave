@@ -1,30 +1,74 @@
 # Phase 1 Implementation Plan
 
-Version: MVP
+Version: Demo-Safe MVP
 
 Estimated Development Time
 
-20 Hours
+13 Hours
 
 ---
 
 # Goal
 
-The goal of Phase 1 is NOT to become a complete AI Director.
+Phase 1 produces a **guaranteed-judging** GeoStory demo that still looks like an AI cinematographer.
 
-The goal is to produce one complete autonomous Google Earth Studio animation that demonstrates:
+Priority order (when tradeoffs collide):
 
-• autonomous reasoning
+1. Final video looks cool
+2. Live H Company Earth Studio operation (KMZ import required in judging)
+3. Live research / route / camera on stage
+4. Real NVIDIA NemoClaw validation on irreversible actions
 
-• autonomous desktop control
+Phase 1 is NOT open-world full autonomy and NOT reliable CU keyframe artistry.
 
-• autonomous review
+Hard / unreliable work moves to Phase 2.
 
-• autonomous refinement
+---
 
-using H Company Computer Use.
+# Operating Modes
 
-Every implemented feature must contribute toward this demonstration.
+## Demo mode (default for judging)
+
+- Golden scenario pack (artifacts + Earth Studio project + MP4)
+- Decision agents may run live or warm-cache; live run is a bonus
+- H Company performs a short, rehearsed CU sequence including **KMZ import**
+- Final MP4 may be pre-rendered (cool video beats cold live render)
+- NemoClaw uses a demo allowlist Auto Approval policy
+- Soft review gates; no ≥90 deadlock
+
+## Lab mode
+
+- Attempt live Keyframe Compiler → CU apply
+- Retries allowed; failures acceptable
+- Used to push toward Phase 2 reliability
+
+## Product mode (if time remains after demo Done)
+
+- Export Research + KMZ + Camera Plan as a human-usable brief
+- Even without perfect CU, the brief is useful
+
+---
+
+# Golden Scenarios
+
+## Primary
+
+Hurricane Milton (or the locked primary event chosen for judging)
+
+Prepared research, route, camera plan, Earth Studio project, MP4.
+
+## Backup
+
+Yosemite wingsuit:
+
+Clouds Rest Peak → Yosemite Valley entrance (Tunnel View)
+
+- Team supplies KMZ path
+- **No altitude data on the KMZ path**
+- Camera / compiler must infer altitudes from terrain guidelines + shot intent
+- Follow Trail style is the natural fit
+
+Never depend on live internet for the backup path.
 
 ---
 
@@ -32,200 +76,248 @@ Every implemented feature must contribute toward this demonstration.
 
 Input
 
-Natural language
-
-or
-
-Multiple locations
-
-or
-
-KMZ/KML trail
+- Locked golden prompt(s)
+- Optional: natural language for lab only
+- KMZ trail (prepared for Yosemite backup)
 
 Optional
 
-Animation duration
-
-Movement constraints
-
-Reference materials
-
----
+- Animation duration
+- Movement constraints
 
 Output
 
-Auto Approval
+Demo / Auto Approval path
 
 ↓
 
-Rendered MP4
+Cool final MP4 (prebaked allowed in Demo mode)
 
-Manual Approval
++
+
+Visible artifact spine
+
++
+
+H Company KMZ import beat
+
++
+
+NemoClaw approval beat
+
+Manual / Product path
 
 ↓
 
-Earth Studio Project
+Earth Studio project and/or brief pack (Research + KMZ + Camera Plan)
 
 ---
 
 # Functional Requirements
 
-The MVP MUST support
+Phase 1 MUST support
 
-✓ Location research
+✓ Golden scenario pack (primary + Yosemite backup)
 
-✓ Route generation
+✓ Artifact-driven pipeline (research, route, camera_plan, reviews, logs)
 
-✓ Camera planning
+✓ Decision agents runnable live (bonus if shown on stage)
 
-✓ Earth Studio control
+✓ Keyframe Compiler schema + best-effort implementation attempt
 
-✓ Timeline review
+✓ H Company Desktop Operator: warm session, **KMZ import**, open/play/save
 
-✓ Retry loop
+✓ NVIDIA NemoClaw real integration (https://github.com/NVIDIA/NemoClaw)
 
-✓ Memory logging
+✓ Review rubrics + soft pass / best-of retry (no hard ≥90 demo block)
 
-✓ Review scoring
+✓ Cool final video for judging (~1:30)
 
-✓ Auto approval
+✓ Minimal cool structured frontend (Project + Review + live status)
 
-Everything else is optional.
+✓ Screen-recording backup of the full judging run
 
----
+Phase 1 SHOULD support if time remains
 
-# Development Order
+○ Product brief export without CU
 
-Milestone 1
+○ Live CU keyframe application from compiler output
 
-Repository
+○ Live cold render
 
-Schemas
+Phase 1 MUST NOT depend on for Demo Done
 
-Artifacts
+✗ Open-world exact event geolocation autonomy
 
-Project creation
+✗ CU inventing cinematic language
 
-Acceptance
+✗ CU fine-tuning smoothness as the quality strategy
 
-Project can be initialized.
+✗ Hard score ≥90 before any render
 
----
-
-Milestone 2
-
-Research Agent
-
-Acceptance
-
-Correctly identifies coordinates.
-
-Produces Research Report.
+✗ Cold Google login during judging
 
 ---
 
-Milestone 3
+# Development Order (13 Hours)
 
-Route Planner
+Milestone 1 — ~1.0h
+
+Repository, schemas, artifacts, project init, golden folder layout
 
 Acceptance
 
-Produces valid KMZ.
-
-Produces route metadata.
+Project initializes; golden asset paths resolve.
 
 ---
 
-Milestone 4
+Milestone 2 — ~1.5h
 
-Camera Planner
+Golden scenario pack
+
+Primary + Yosemite backup:
+
+research, route/KMZ, camera_plan, earthstudio project, MP4, expected scores
 
 Acceptance
 
-Produces valid Camera Plan.
-
-Contains valid shots.
+Backup judging path works with zero network.
 
 ---
 
-Milestone 5
+Milestone 3 — ~2.0h
 
-Desktop Operator
+Decision agents (Research, Route, Camera)
+
+Live-capable for primary; Yosemite may start from prepared KMZ
 
 Acceptance
 
-H Company can
-
-Open Earth Studio
-
-Import KMZ
-
-Generate timeline
-
-Save project
+Produces versioned research / route / camera_plan artifacts.
 
 ---
 
-Milestone 6
+Milestone 4 — ~1.5h
 
-Timeline Reviewer
+Keyframe Compiler
+
+Schema required
+
+Implementation attempted (Lab mode)
+
+Infers altitude when KMZ lacks elevation
 
 Acceptance
 
-Produces review score.
-
-Retry works.
+camera_plan (+ route) → keyframes.json (even if CU apply is later)
 
 ---
 
-Milestone 7
+Milestone 5 — ~2.5h
 
-Rendering
+Desktop Operator (H Company)
+
+Warm Earth Studio session
+
+Required judging actions: focus app, **import KMZ**, open/play project, save if needed
+
+Full keyframe editing is Lab/Phase 2
 
 Acceptance
 
-Produces MP4.
+Rehearsed 20–40s CU sequence succeeds ≥9/10 times on warm session.
 
 ---
 
-Milestone 8
+Milestone 6 — ~1.5h
 
-Video Reviewer
+NemoClaw Validation Agent
+
+Integrate NVIDIA/NemoClaw
+
+Demo allowlist Auto Approval for import / render / export
+
+Show approval in UI/logs
 
 Acceptance
 
-Produces final review.
+One irreversible action visibly passes NemoClaw in Demo mode.
 
 ---
 
-Milestone 9
+Milestone 7 — ~1.0h
 
-Frontend
+Review engine (soft gates)
+
+Rubrics retained
+
+Demo pass: present scores; do not block cool MP4
+
+Lab: retry / best-of
 
 Acceptance
 
-User can execute full workflow.
+timeline_review.json and video_review.json generate; demo continues.
+
+---
+
+Milestone 8 — ~1.5h
+
+Frontend (cool + structured)
+
+Project page: stage, artifacts, live status, CU/NemoClaw indicators
+
+Review page: rubric bars, approval state
+
+Settings: Demo / Lab / Product mode, Auto Approval
+
+Acceptance
+
+Judges can follow the spine without reading the terminal.
+
+---
+
+Milestone 9 — ~0.5h
+
+Judging polish
+
+1:30 script, backup recording, architecture closer
+
+Acceptance
+
+Dry run completes inside 1:30 with backup ready.
 
 ---
 
 # Definition of Done
 
-The project is considered complete if
+## Demo Done (required for judging)
 
-One command
+Within ~1 minute 30 seconds:
 
-↓
+- Golden scenario starts from UI or one command
+- Artifacts appear (live or warm-cache)
+- H Company imports KMZ (or equivalent visible Earth Studio op) on a warm session
+- NemoClaw approval is visible once
+- Cool final MP4 plays
+- Backup recording exists
 
-One animation
+## Lab Done (stretch)
 
-↓
+- Keyframe Compiler output applied at least once via CU
+- Soft retry loop demonstrated offline
 
-No manual software operation
+## Product Done (if demo Done early)
 
-↓
+- Research + KMZ + Camera Plan exportable as a human brief
 
-Quality score ≥90
+---
 
-↓
+# Explicitly Deferred to Phase 2
 
-Successful export
+- Open-world “exact disaster footprint” KMZ from arbitrary events
+- Full CU keyframe authorship and smoothness fine-tuning
+- Hard autonomous pass threshold (≥90) before export
+- Cold login + cold full render as the only path
+- Memory / guideline learning as a live dependency
+- Premiere / After Effects / Blender / Gradium / Director Mode
