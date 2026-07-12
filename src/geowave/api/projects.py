@@ -14,6 +14,16 @@ from geowave.golden import load_golden_pack
 from geowave.models.common import ArtifactKind
 from geowave.models.project import ProjectConfig
 from geowave.models.review import TimelineReview, VideoReview, gate_label_for_score
+from geowave.project.paths import latest_project_dir, list_project_dirs, project_root
+
+__all__ = [
+    "ARTIFACT_CATALOG",
+    "build_project_status",
+    "latest_project_dir",
+    "list_project_dirs",
+    "project_root",
+    "read_artifact_payload",
+]
 
 ARTIFACT_CATALOG: list[tuple[str, ArtifactKind, str, str]] = [
     ("project_config", ArtifactKind.PROJECT_CONFIG, "project_config", ".json"),
@@ -38,31 +48,6 @@ STAGE_ORDER = [
     ("reviewed", ["timeline_review"]),
     ("executed", ["execution_trace"]),
 ]
-
-
-def project_root(settings: Settings | None = None) -> Path:
-    settings = settings or get_settings()
-    root = settings.geowave_project_root
-    if not root.is_absolute():
-        root = Path.cwd() / root
-    return root
-
-
-def list_project_dirs(root: Path) -> list[Path]:
-    if not root.exists():
-        return []
-    dirs = [p for p in root.iterdir() if p.is_dir() and (p / "artifacts").exists()]
-    return sorted(dirs, key=lambda p: p.stat().st_mtime, reverse=True)
-
-
-def latest_project_dir(root: Path, *, scenario_id: str | None = None) -> Path | None:
-    for path in list_project_dirs(root):
-        if scenario_id is None:
-            return path
-        cfg = _read_config(path)
-        if cfg and cfg.scenario_id.value == scenario_id:
-            return path
-    return None
 
 
 def _read_config(project_dir: Path) -> ProjectConfig | None:

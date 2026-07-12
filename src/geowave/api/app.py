@@ -25,6 +25,7 @@ class RunRequest(BaseModel):
     actions: list[Action] = Field(default_factory=lambda: ["plan", "execute"])
     fixture: bool = True
     execute_mode: Literal["demo", "lab"] = "demo"
+    mode: Literal["demo", "lab", "product"] | None = None
     live_desktop: bool = False
     reuse_latest: bool = True
 
@@ -139,6 +140,7 @@ def start_run(body: RunRequest) -> dict[str, Any]:
         execute_mode=body.execute_mode,
         live_desktop=body.live_desktop,
         reuse_latest=body.reuse_latest,
+        mode=body.mode,
     )
     return run.to_dict()
 

@@ -47,15 +47,20 @@ Lab (keyframes — may be flaky):
 uv run geowave execute project\2026-07-12-cycling-downtown --mode lab --live-desktop
 ```
 
-## Yosemite backup
+## Yosemite backup (FPV live test)
 
-Uses prepared `route.kmz`, **first-person** style, overwrites `Yosemite.esp`.
+Prepared `route.kmz` + `Yosemite.esp`, **first-person** wingsuit, ~30s, steady descent.
+
+**Full checklist:** `scripts/yosemite_live_holo.md`
 
 ```powershell
 uv run geowave init --scenario yosemite_backup
 uv run geowave plan project\<yosemite-project> --fixture
+uv run geowave execute project\<yosemite-project> --mode demo
 uv run geowave execute project\<yosemite-project> --mode demo --live-desktop
 ```
+
+Cycling Demo still uses My Maps draw → export → import (unchanged for your research/route video).
 
 ## Stop a runaway Holo run
 

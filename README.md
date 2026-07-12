@@ -19,6 +19,7 @@ uv run geowave init --scenario cycling_downtown
 uv run geowave plan project/<your-project>          # live if OPENAI_API_KEY set
 uv run geowave plan project/<your-project> --fixture
 uv run geowave compile project/<your-project>       # recompile keyframes only
+uv run geowave demo --scenario cycling_downtown   # Prompt 9 E2E (fixture + dry-run)
 uv run geowave serve                                # FastAPI :8000 for the UI
 # other terminal:
 cd frontend && npm install && npm run dev           # Vite :5173 (proxies /api)
@@ -27,9 +28,13 @@ uv run pytest
 
 `plan` defaults to **live** when an LLM is configured (`OPENAI_API_KEY`, or `HCOMPANY_BASE_URL` if native chat exists). Use `--fixture` for offline golden packs.
 
+`geowave demo` defaults to **fixture + dry-run** for stable judging rehearsal. See `scripts/demo_e2e.md`.
+
+**Judging (Prompt 10):** timed talk track in `scripts/judging_1m30.md`; drop backup screen recordings in `assets/recordings/`. Camera iterate without full re-plan: `uv run geowave retune <project> --dense --altitude-boost 5`.
+
 ### Thin UI (Prompt 8)
 
-Project / Review / Settings tabs. **Run golden primary** calls `POST /runs` (plan + execute). Polls `/ui/bootstrap` every 1.5s. Cancel stops between stages. Phase 2 teasers are visible but disabled.
+Project / Review / Settings tabs. **Run golden primary** calls `POST /runs` (orchestrator plan + execute). Polls `/ui/bootstrap` every 1.5s. Cancel stops between stages. Phase 2 teasers are visible but disabled.
 
 ## Elevation (Prompt 3)
 

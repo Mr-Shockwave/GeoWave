@@ -49,6 +49,14 @@ Tune after first real Pro flights.
 - Keep subject (track / coastline / landfall zone) readable in frame
 - End on a stable, readable frame
 
+Yosemite FPV (`yosemite_backup`) — see `guidelines/yosemite_fpv_studio.md`:
+
+- Close trail view at Clouds Rest before authoring points (not distant zoom-only framing)
+- Track points on trail; create **last** camera target (Tunnel View ~1400 m) **before** **first** (Clouds Rest ~2975 m); target UI is slow — wait
+- Never shrink timeline / video view to 1 frame (preview must remain possible)
+- Path-following / turn targets; camera must not coincide with its look-at target
+- Align loop ≤5 until FPV matches the path
+
 ---
 
 # Sources to incorporate next

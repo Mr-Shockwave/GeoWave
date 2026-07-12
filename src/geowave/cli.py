@@ -206,6 +206,122 @@ def execute_cmd(
         print("[yellow]holo not found on PATH — install HoloDesktop CLI and re-run[/yellow]")
 
 
+@app.command("demo")
+def demo_cmd(
+    scenario: ScenarioOption = typer.Option(
+        ScenarioOption.cycling_downtown,
+        help="Primary or Yosemite backup",
+    ),
+    mode: ModeOption = typer.Option(
+        ModeOption.demo,
+        help="Demo (soft+fallback) / Lab (keyframes) / Product (brief)",
+    ),
+    fixture: bool = typer.Option(
+        True,
+        "--fixture/--live-plan",
+        help="Fixture planning by default (stable). --live-plan uses LLM when keys exist.",
+    ),
+    live_desktop: bool = typer.Option(
+        False,
+        "--live-desktop",
+        help="Real HoloDesktop. Default is dry-run/mock for stable rehearsal.",
+    ),
+    reuse_latest: bool = typer.Option(
+        True,
+        "--reuse-latest/--new-project",
+        help="Reuse latest matching project (default) or always init new",
+    ),
+    plan_only: bool = typer.Option(
+        False,
+        "--plan-only",
+        help="Skip desktop execute (plan + review only)",
+    ),
+) -> None:
+    """End-to-end orchestrated run (Prompt 9). Stable Demo defaults: fixture + dry-run."""
+    from geowave.orchestrator import run_orchestrated
+
+    if scenario == ScenarioOption.lab and mode != ModeOption.lab:
+        print("[yellow]scenario=lab usually pairs with --mode lab[/yellow]")
+
+    result = run_orchestrated(
+        scenario_id=scenario.value,
+        mode=RunMode(mode.value),
+        fixture=fixture,
+        live_desktop=live_desktop,
+        reuse_latest=reuse_latest,
+        skip_execute=plan_only,
+    )
+    color = "green" if result.ok else "red"
+    print(f"[{color}]Orchestrator {result.final_stage}[/{color}] ok={result.ok}")
+    print(f"  mode={result.mode} scenario={result.scenario_id}")
+    print(f"  project={result.project_dir}")
+    print(f"  dry_run={result.dry_run} fallback={result.used_fallback}")
+    if result.timeline_score is not None:
+        print(f"  timeline={result.timeline_score:.1f} [{result.timeline_gate}]")
+    if result.validation_decision:
+        print(f"  validation={result.validation_decision}")
+    print(f"  message={result.message}")
+    if result.used_fallback:
+        print(
+            "[yellow]Demo fallback attached[/yellow] — "
+            "open golden ESP / MP4 or assets/recordings/ (see scripts/judging_1m30.md)"
+        )
+    if result.log_human:
+        print(f"  log={result.log_human}")
+    if result.log_jsonl:
+        print(f"  jsonl={result.log_jsonl}")
+    if not result.ok:
+        raise typer.Exit(code=1)
+
+
+@app.command("retune")
+def retune_cmd(
+    project: Path = typer.Argument(..., help="Path to project directory"),
+    dense: bool = typer.Option(
+        False,
+        "--dense",
+        help="Compile dense keyframes (smoother Lab apply; larger ops)",
+    ),
+    altitude_boost: float = typer.Option(
+        0.0,
+        "--altitude-boost",
+        help="Add meters to every shot altitude before recompile",
+    ),
+    no_review: bool = typer.Option(
+        False,
+        "--no-review",
+        help="Skip timeline/video re-score",
+    ),
+) -> None:
+    """Fine-tune camera altitudes / density and recompile (no full re-plan)."""
+    from geowave.agents.retune import run_retune
+    from geowave.orchestrator.errors import friendly_error
+
+    try:
+        cam, kf, rev, timeline, _video = run_retune(
+            project,
+            altitude_boost_m=altitude_boost,
+            dense=dense,
+            review=not no_review,
+        )
+    except Exception as exc:  # noqa: BLE001
+        print(f"[red]Retune failed[/red] — {friendly_error(exc, stage='RETUNE')}")
+        raise typer.Exit(code=1) from exc
+
+    print("[green]Retune complete[/green]")
+    print(f"  camera:    {cam}")
+    print(f"  keyframes: {kf}")
+    if dense:
+        print("  density:   dense")
+    if altitude_boost:
+        print(f"  altitude:  +{altitude_boost} m")
+    if timeline is not None:
+        print(
+            f"  timeline:  {timeline.overall_score:.1f} [{timeline.gate_label}] "
+            f"(path={rev})"
+        )
+
+
 @app.command("serve")
 def serve_cmd(
     host: str = typer.Option("127.0.0.1", help="Bind host"),

@@ -1,4 +1,4 @@
-"""In-memory background runs for UI-triggered plan/execute."""
+"""In-memory background runs for UI-triggered orchestrated demo."""
 
 from __future__ import annotations
 
@@ -7,15 +7,11 @@ import traceback
 import uuid
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
-from pathlib import Path
 from typing import Any, Literal
 
-from geowave.agents.desktop import run_execute
-from geowave.agents.pipeline import run_plan
-from geowave.api.projects import latest_project_dir, project_root
 from geowave.config import Settings, get_settings
-from geowave.models.common import RunMode, ScenarioId
-from geowave.project.init import init_project
+from geowave.models.common import RunMode
+from geowave.orchestrator import run_orchestrated
 
 Action = Literal["plan", "execute"]
 
@@ -36,6 +32,7 @@ class RunRecord:
     error: str | None = None
     cancel_requested: bool = False
     result: dict[str, Any] = field(default_factory=dict)
+    mode: str = "demo"
 
     def touch(self) -> None:
         self.updated_at = datetime.now(timezone.utc).isoformat()
@@ -62,6 +59,7 @@ class RunRecord:
             "error": self.error,
             "cancel_requested": self.cancel_requested,
             "result": self.result,
+            "mode": self.mode,
         }
 
 
@@ -99,12 +97,18 @@ class RunManager:
         execute_mode: str = "demo",
         live_desktop: bool = False,
         reuse_latest: bool = True,
+        mode: str | None = None,
         settings: Settings | None = None,
     ) -> RunRecord:
+        # Map legacy execute_mode → orchestrator RunMode when mode omitted
+        run_mode = mode or (
+            "lab" if execute_mode == "lab" else "demo"
+        )
         run = RunRecord(
             id=str(uuid.uuid4()),
             scenario_id=scenario_id,
             actions=list(actions),
+            mode=run_mode,
         )
         with self._lock:
             self._runs[run.id] = run
@@ -116,9 +120,9 @@ class RunManager:
                 "scenario_id": scenario_id,
                 "actions": list(actions),
                 "fixture": fixture,
-                "execute_mode": execute_mode,
                 "live_desktop": live_desktop,
                 "reuse_latest": reuse_latest,
+                "mode": run_mode,
                 "settings": settings or get_settings(),
             },
             daemon=True,
@@ -133,9 +137,9 @@ class RunManager:
         scenario_id: str,
         actions: list[Action],
         fixture: bool,
-        execute_mode: str,
         live_desktop: bool,
         reuse_latest: bool,
+        mode: str,
         settings: Settings,
     ) -> None:
         run = self.get(run_id)
@@ -143,110 +147,55 @@ class RunManager:
             return
         try:
             run.status = "running"
-            run.stage = "init"
-            run.message = "Resolving project"
-            run.append(f"Start scenario={scenario_id} actions={actions}")
+            run.stage = "INIT"
+            run.message = "Orchestrator starting"
+            run.append(f"orchestrator mode={mode} scenario={scenario_id} actions={actions}")
 
-            root = project_root(settings)
-            root.mkdir(parents=True, exist_ok=True)
-            project_dir: Path | None = None
-            if reuse_latest:
-                project_dir = latest_project_dir(root, scenario_id=scenario_id)
-            if project_dir is None:
-                run.append("Creating new project")
-                project_dir, _ = init_project(
-                    root,
-                    scenario_id=ScenarioId(scenario_id),
-                    mode=RunMode.DEMO,
-                )
+            skip_execute = "execute" not in actions
+
+            def on_progress(stage: str, status: str, message: str) -> None:
+                run.stage = stage
+                run.message = message or f"{stage} {status}"
+                run.append(f"{stage} {status}" + (f" — {message}" if message else ""))
+                run.touch()
+
+            demo = run_orchestrated(
+                scenario_id=scenario_id,
+                mode=RunMode(mode),
+                fixture=fixture,
+                live_desktop=live_desktop,
+                reuse_latest=reuse_latest,
+                skip_execute=skip_execute,
+                settings=settings,
+                cancel_check=lambda: bool(self.get(run_id) and self.get(run_id).cancel_requested),
+                on_progress=on_progress,
+                on_log_line=run.append,
+            )
+
+            run.project_id = demo.project_dir.name
+            run.project_path = str(demo.project_dir)
+            run.result = demo.to_dict()
+            run.stage = demo.final_stage
+            run.message = demo.message
+
+            if demo.final_stage == "CANCELLED" or (
+                self.get(run_id) and self.get(run_id).cancel_requested and not demo.ok
+            ):
+                run.status = "cancelled"
+            elif demo.ok:
+                run.status = "succeeded"
             else:
-                run.append(f"Reusing project {project_dir.name}")
-
-            run.project_id = project_dir.name
-            run.project_path = str(project_dir)
+                run.status = "failed"
+                run.error = demo.message
             run.touch()
+        except Exception as exc:  # noqa: BLE001
+            from geowave.orchestrator.errors import friendly_error
 
-            if run.cancel_requested:
-                run.status = "cancelled"
-                run.message = "Cancelled before plan"
-                run.append("Cancelled")
-                return
-
-            if "plan" in actions:
-                run.stage = "plan"
-                run.message = "Planning (research → keyframes → review)"
-                run.append("plan starting")
-                assets = settings.geowave_assets_root
-                if not assets.is_absolute():
-                    # Prefer repo assets even if process cwd was changed (tests/UI).
-                    assets = Path.cwd() / assets
-                    if not assets.exists():
-                        # Fall back: walk up from this file to find assets/golden
-                        here = Path(__file__).resolve()
-                        for parent in here.parents:
-                            candidate = parent / "assets" / "golden"
-                            if candidate.exists():
-                                assets = candidate
-                                break
-                result = run_plan(
-                    project_dir,
-                    settings=settings,
-                    force_fixture=fixture,
-                    force_live=False,
-                    golden_root=assets,
-                )
-                run.result["plan"] = {
-                    "live": result.live,
-                    "llm_name": result.llm_name,
-                    "timeline_score": result.timeline_review.overall_score,
-                    "timeline_gate": result.timeline_review.gate_label,
-                    "video_score": result.video_review.overall_score,
-                }
-                run.append(
-                    f"plan done live={result.live} "
-                    f"timeline={result.timeline_review.overall_score:.1f} "
-                    f"[{result.timeline_review.gate_label}]"
-                )
-
-            if run.cancel_requested:
-                run.status = "cancelled"
-                run.stage = "cancelled"
-                run.message = "Cancelled after plan"
-                run.append("Cancelled")
-                return
-
-            if "execute" in actions:
-                run.stage = "execute"
-                run.message = "Executing (validation + desktop)"
-                run.append("execute starting")
-                ex = run_execute(
-                    project_dir,
-                    execute_mode=execute_mode,
-                    force_dry_run=False if live_desktop else None,
-                    settings=settings,
-                )
-                run.result["execute"] = {
-                    "blocked": ex.blocked,
-                    "dry_run": ex.dry_run,
-                    "mode": ex.mode,
-                    "validation": ex.validation.decision.value,
-                    "validation_message": ex.validation.message,
-                }
-                run.append(
-                    f"execute done blocked={ex.blocked} dry_run={ex.dry_run} "
-                    f"validation={ex.validation.decision.value}"
-                )
-
-            run.status = "succeeded"
-            run.stage = "done"
-            run.message = "Run complete"
-            run.touch()
-        except Exception as exc:  # noqa: BLE001 — surface to UI
             run.status = "failed"
-            run.stage = "failed"
-            run.message = str(exc)
+            run.stage = "FAILED"
+            run.message = friendly_error(exc, stage="RUN")
             run.error = traceback.format_exc()
-            run.append(f"ERROR: {exc}")
+            run.append(f"ERROR: {run.message}")
             run.touch()
 
 

@@ -228,3 +228,11 @@ Cached cycling_downtown elevation fixture
 Never rely on live internet.
 
 If CU flakes mid-judging: cut to recording without apology, keep talking track alignment.
+
+---
+
+# Operator script (Prompt 10)
+
+Use the timed checklist: `scripts/judging_1m30.md`  
+Backup media folder: `assets/recordings/`  
+Camera-only iterate: `uv run geowave retune <project> --dense --altitude-boost 5`

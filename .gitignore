@@ -31,10 +31,16 @@ Thumbs.db
 # Runtime projects (keep structure via .gitkeep)
 project/*/
 !project/.gitkeep
+# Accidental path if someone ran init without a slash (safe to delete locally)
+/project20*/
 
 # Large / private golden media (docs may reference; do not force-commit)
 assets/golden/**/*.mp4
+assets/recordings/**/*.mp4
+assets/recordings/**/*.mov
+assets/recordings/**/*.mkv
 assets/golden/**/*.esp
 assets/golden/**/*.kmz
 assets/golden/**/*.kml
 !assets/golden/**/README.md
+!assets/recordings/**/README.md

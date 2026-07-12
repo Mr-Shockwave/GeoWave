@@ -85,12 +85,19 @@ def run_execute(
         if kf_path is None:
             raise FileNotFoundError("No keyframes; run geowave plan/compile first")
         keyframes = store.read_model(kf_path, KeyframesArtifact)
-        task = lab_task_apply_keyframes(esp_path=esp_path, keyframes=keyframes)
+        lab_style = (
+            "first_person"
+            if config.scenario_id == ScenarioId.YOSEMITE_BACKUP
+            else "generic"
+        )
+        task = lab_task_apply_keyframes(
+            esp_path=esp_path, keyframes=keyframes, style=lab_style
+        )
         ops = [
             *ops,
             type(ops[0])(
                 op="KEYFRAME_UPSERT_BATCH",
-                args={"count": min(12, len(keyframes.samples))},
+                args={"count": min(12, len(keyframes.samples)), "style": lab_style},
             ),
         ]
         action = "execute_lab"

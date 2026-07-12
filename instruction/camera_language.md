@@ -228,7 +228,8 @@ Primary golden scenario (`cycling_downtown`)
 
 Yosemite backup (`yosemite_backup`)
 
-30s F1-drone plan; KMZ Tour → route.json subsample; synthetic elevation until DEM.
+30s **first-person / FPV** plan; KMZ Tour → route.json subsample; synthetic elevation until DEM.
+Studio CU workflow: `guidelines/yosemite_fpv_studio.md` (on-trail points, 2975→1400 m, path targets).
 
 ---
 
