@@ -16,22 +16,37 @@ Backup: **Yosemite wingsuit**. Planning docs: `instruction/00_index.md`.
 ```bash
 uv sync --extra dev
 uv run geowave init --scenario cycling_downtown
+uv run geowave plan project/<your-project>          # live if OPENAI_API_KEY set
+uv run geowave plan project/<your-project> --fixture
 uv run uvicorn geowave.api.app:app --reload
 uv run pytest
 ```
 
-Frontend (optional stub):
+`plan` defaults to **live** when an LLM is configured (`OPENAI_API_KEY`, or `HCOMPANY_BASE_URL` if native chat exists). Use `--fixture` for offline golden packs.
 
-```bash
-cd frontend
-npm install
-npm run dev
+## Elevation (Prompt 3)
+
+**Primary — Terrarium DEM tiles** (default AWS URL, **no key**):
+
+`MAPLIBRE_DEM_URL=https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png`
+
+Fetches z/x/y PNGs, decodes Terrarium RGB → meters, samples each route point.
+
+**Fallback — Open-TopoData** (public API usually **no key**):
+
+```env
+OPENTOPODATA_URL=https://api.opentopodata.org/v1/ned10m
+OPENTOPODATA_API_KEY=   # only if your hosted instance requires it (sent as ?key=)
 ```
+
+If both fail, golden `elevation_profile.json` is used.
 
 ## Secrets
 
-Copy `.env.example` → `.env`. **No API keys needed for Prompt 1.**  
-Add keys when you reach live research/Maps/DEM (~Prompt 3) and H Company / NemoClaw (~Prompts 5–6).
+Copy `.env.example` → `.env`.
+
+- **Prompt 3 live:** `OPENAI_API_KEY` (until H Company native LLM URL is set)
+- **Not required for Prompt 3:** Google Maps / Search (prefer H Company browser later), H Company desktop, NemoClaw
 
 ## Layout
 

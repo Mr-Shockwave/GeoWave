@@ -52,6 +52,35 @@ def init_cmd(
     print(f"  prompt={config.prompt}")
 
 
+@app.command("plan")
+def plan_cmd(
+    project: Path = typer.Argument(..., help="Path to project directory from geowave init"),
+    fixture: bool = typer.Option(
+        False,
+        "--fixture",
+        help="Force golden fixtures (ignore live keys)",
+    ),
+    live: bool = typer.Option(
+        False,
+        "--live",
+        help="Force live agents (requires OPENAI_API_KEY or HCOMPANY_BASE_URL)",
+    ),
+) -> None:
+    """Run Research → Route → Elevation → Camera. Live by default when LLM keys exist."""
+    from geowave.agents.pipeline import run_plan
+
+    if fixture and live:
+        raise typer.BadParameter("Use only one of --fixture or --live")
+
+    result = run_plan(project, force_fixture=fixture, force_live=live)
+    mode = "LIVE" if result.live else "FIXTURE"
+    print(f"[green]Plan complete[/green] ({mode})" + (f" llm={result.llm_name}" if result.llm_name else ""))
+    print(f"  research:   {result.research_path}")
+    print(f"  route:      {result.route_path}")
+    print(f"  elevation:  {result.elevation_path}")
+    print(f"  camera:     {result.camera_path}")
+
+
 @app.command("version")
 def version_cmd() -> None:
     from geowave import __version__
